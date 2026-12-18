@@ -71,6 +71,7 @@ FILES = [
     ".github/pull_request_template.md",
     "跑CI.py",
     "冻结自测.py",
+    "对撞判素.py",
 ]
 
 VERSION = 1

@@ -27,6 +27,9 @@ jobs:
       - name: 第〇步 · 构建（内核受理）
         run: lake build
 
+      - name: 第〇步 · 对撞判素（一份不看 Lean 的实现在同一批点上算出同一个数）
+        run: python3 对撞判素.py --max 120
+
       # —— 文本层：秒级，先挡 ——
       - name: 第一道门 · 陈述钉死（全量签名文本，改一个字符就拒）
         run: python3 陈述钉死.py
