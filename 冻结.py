@@ -72,6 +72,7 @@ FILES = [
     "跑CI.py",
     "冻结自测.py",
     "对撞判素.py",
+    "对撞判素.cpp",
 ]
 
 VERSION = 1

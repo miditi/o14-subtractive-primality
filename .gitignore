@@ -19,3 +19,5 @@ _depgraph.lean
 规模.txt
 冻结自测.out
 _xcheck.lean
+对撞判素_cpp
+_xcpp.lean
