@@ -18,6 +18,9 @@ jobs:
           python3 -c "import yaml" 2>/dev/null || pip install -q pyyaml
           python3 校验CI配置.py
 
+      - name: 第〇步 · 冻结链（账不能回填：改了没记账就红）
+        run: python3 冻结.py
+
       - name: 第〇步 · 规模留痕（行数/定理/定义由脚本算，人手不许填）
         run: python3 规模.py
 
