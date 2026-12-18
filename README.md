@@ -99,6 +99,26 @@ O14.lean                     内核（3263 行 / 245 定理 / 50 定义 / 零 im
 .github/workflows/verify.yml                    CI：14 步，装 elan → 自检 → 冻结链 → 构建 → 对撞 → 七门
 ```
 
+## 外部复算证据（GitHub 托管 runner，第三方机器）
+
+| 运行 | 内容 | 结果 | 耗时 |
+|---|---|---|---|
+| run 50295647515 | main @ 46b0bed，15 步全跑 | **success**，14 步 + Set up/Complete job 全绿 | 74 s（12:30:40→12:31:54 UTC） |
+| run 50295972170 | 探针分支：`O14.lean` 第 185 行注释末尾加**一个空格**（一个字节，行数不变） | **failure**，第〇步冻结链即红，指名 `O14.lean`：末节点 `b636d1c4c1b5…` → 现在 `75bf2cdd1509…`，行 3263→3263，exit 1 | 5 s |
+
+第一条：干净机器上跑出 exit 0（不是我这台）。
+第二条：改一字节必 exit≠0 并指名——而且是在构建之前就红，不等 Lean 编译。
+
+自己复算：
+
+```
+git clone https://github.com/miditi/o14-subtractive-primality
+cd o14-subtractive-primality
+export PATH=$HOME/.elan/bin:$PATH          # 没装过：curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
+python3 跑CI.py                             # 14 步，约 86 s（2 核云主机实测 85.7–86.5 s）
+python3 冻结.py                             # 单跑冻结链：0.1–0.2 s，print FREEZE-ANCHOR
+```
+
 ## 许可
 
 MIT，见 `LICENSE`。
