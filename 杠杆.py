@@ -141,7 +141,7 @@ def main():
     rows += [(v, kinds[v], "via", 0, 0, depth.get(v, 0)) for v in V]
     rows.sort(key=lambda r: (-r[4], -r[3], r[0]))
 
-    with io.open(OUT, "w", encoding="utf-8") as f:
+    with io.open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write("# 名字\t类别\t自有账类别\t直接支撑\t传递支撑\t深度\n")
         for r in rows:
             f.write("\t".join(map(str, r)) + "\n")

@@ -34,7 +34,7 @@ def decls():
 
 
 def measure(names):
-    io.open(PROBE, "w", encoding="utf-8").write(
+    io.open(PROBE, "w", encoding="utf-8", newline="\n").write(
         "import O14\n" + "".join(f"#print axioms O14.{n}\n" for n in names)
     )
     r = subprocess.run(["lake", "env", "lean", os.path.basename(PROBE)],
@@ -118,7 +118,7 @@ def main():
     dirty = {n: res[n] for n in names if res[n]}
 
     if update:
-        with io.open(WL, "w", encoding="utf-8") as f:
+        with io.open(WL, "w", encoding="utf-8", newline="\n") as f:
             f.write("# 名字\t类别\t允许的公理集（逗号分隔，空=必须零公理）\n")
             for n in sorted(dirty):
                 f.write(f"{n}\t{kinds[n]}\t{','.join(dirty[n])}\n")

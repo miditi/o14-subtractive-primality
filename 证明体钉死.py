@@ -59,7 +59,7 @@ def main():
     update = "--update" in sys.argv
     cur = bodies()
     if update:
-        with io.open(PIN, "w", encoding="utf-8") as f:
+        with io.open(PIN, "w", encoding="utf-8", newline="\n") as f:
             f.write("# 名字\t指纹\t证明体（归一化后前 100 字）\n")
             for n, h, b in cur:
                 f.write(f"{n}\t{h}\t{b[:100]}\n")

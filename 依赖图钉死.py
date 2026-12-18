@@ -66,7 +66,7 @@ def main():
         if offline:
             print("--update 不能与 --offline 同用")
             return 1
-        with io.open(PIN, "w", encoding="utf-8") as f:
+        with io.open(PIN, "w", encoding="utf-8", newline="\n") as f:
             f.write("# 名字\t闭包大小\t闭包指纹\n")
             for n in sorted(cur):
                 f.write(f"{n}\t{cur[n][0]}\t{cur[n][1]}\n")

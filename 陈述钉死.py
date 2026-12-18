@@ -49,7 +49,7 @@ def main():
     update = "--update" in sys.argv
     cur = sigs()
     if update:
-        with io.open(PIN, "w", encoding="utf-8") as f:
+        with io.open(PIN, "w", encoding="utf-8", newline="\n") as f:
             f.write("# 名字\t指纹\tsignature（归一化后前 120 字）\n")
             for n, h, s in cur:
                 f.write(f"{n}\t{h}\t{s[:120]}\n")

@@ -49,7 +49,7 @@ def main():
             print("  ", n)
         return 1
 
-    io.open(PROBE, "w", encoding="utf-8").write(
+    io.open(PROBE, "w", encoding="utf-8", newline="\n").write(
         "import O14\n" + "".join(f"#print axioms O14.{r[2]}\n" for r in rows))
     try:
         r = subprocess.run(["lake", "env", "lean", os.path.basename(PROBE)],

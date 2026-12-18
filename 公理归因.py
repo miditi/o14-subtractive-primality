@@ -123,7 +123,7 @@ def main():
                      "+".join(defeq) or "+".join(eqlem) or "-"))
 
     rows.sort(key=lambda r: (r[6], r[0]))
-    with io.open(OUT, "w", encoding="utf-8") as f:
+    with io.open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write("# 名字\t类别\t公理集\t直接工具\t引用数\t引用里带账数\t归因\t展开的带账定义\n")
         for r in rows:
             f.write("\t".join([r[0], r[1], ",".join(r[2]) or "-", r[3],
