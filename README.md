@@ -1,3 +1,68 @@
+
+[![七道门验证](https://github.com/miditi/o14-subtractive-primality/actions/workflows/verify.yml/badge.svg)](https://github.com/miditi/o14-subtractive-primality/actions/workflows/verify.yml)
+
+**English** · [中文正文见下](#中文正文)
+
+# What this is
+
+A primality kernel written in Lean 4 where **primality is defined by repeated subtraction only** — no `%`, no division, no sieve — with **zero axioms** and **zero `sorry`**, plus a machine-decidable acceptance story: anybody, on a clean machine, either gets `exit 0` with byte-identical fingerprints, or a non-zero exit that **names the file that changed**.
+
+## The claim, in one line each
+
+| # | Claim | How it is checked |
+|---|---|---|
+| 1 | This is the same source it says it is | 7 gates: statement text, proof bodies, axiom audit, glossary, attribution, leverage order, kernel-constant closure of all 245 theorems |
+| 2 | The math text was not silently edited | a freeze chain: 6 signed sections over 26 files, one `FREEZE-ANCHOR` line you copy out of the repo |
+| 3 | Lean is not the only thing agreeing with Lean | two independent implementations (Python and C++), same purely-subtractive arithmetic, compared point-by-point against `lake env lean` |
+| 4 | One byte matters | change one byte → the chain goes red **before** compilation and prints the file plus old/new hash |
+
+## Verify it in about 90 seconds
+
+```bash
+git clone https://github.com/miditi/o14-subtractive-primality && cd o14-subtractive-primality
+curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y   # if you have no elan
+export PATH=$HOME/.elan/bin:$PATH
+python3 跑CI.py        # 14 steps, ~86 s on a 2-core box; exit 0 = pass
+python3 冻结.py        # 0.1–0.2 s; prints the freeze anchor
+```
+
+Want to see the "one byte" claim for yourself, without trusting me:
+
+```bash
+# add a single space to any comment line in O14.lean, then
+python3 冻结.py        # exit 1, names O14.lean, shows old/new sha256 prefix, line count unchanged
+```
+
+## Evidence from a third-party machine (GitHub-hosted runner, not mine)
+
+| Run | What | Result | Time |
+|---|---|---|---|
+| [50295647515](https://github.com/miditi/o14-subtractive-primality/actions/runs/50295647515) | `main @ 46b0bed`, all steps | **success** (15/15) | 74 s |
+| [50296112618](https://github.com/miditi/o14-subtractive-primality/actions/runs/50296112618) | `main @ e9538a2` | **success** | 73 s |
+| [50295972170](https://github.com/miditi/o14-subtractive-primality/actions/runs/50295972170) | probe: **one space** appended to a comment in `O14.lean` | **failure** at the freeze-chain step in 5 s, naming `O14.lean` (`b636d1c4c1b5…` → `75bf2cdd1509…`, lines 3263→3263) | 5 s |
+
+## Read this before you use a single theorem
+
+In the O8 subtractive domain, **`n < 3` is not prime** — 0, 1 and 2 are all rejected. This differs from number theory, where 2 is prime. The bridge to the standard notion (`isPrimeStd_iff_isPrimeSub`) holds **only for n ≥ 3**. Quote that sentence whenever you quote a result from this repo.
+
+## What it is not
+
+- Not a proof of Goldbach. `pairs_ge_one_at_97` and friends are finite facts; the lower-bound theorem stated here is strictly stronger than binary Goldbach and remains open.
+- Not fast. `decide` on the kernel is ~40–50× slower than `#eval`; self-imposed cap around 40 bits. It is a semantics artefact, not a primality service.
+- Not Mathlib-scale. 3263 lines, 245 theorems, 50 definitions, zero imports.
+
+## What it is good for
+
+1. **A template** for "machine-decidable acceptance": seven gates + freeze chain + an independent implementation, portable to any repo that must prove it is itself.
+2. **An oracle**: if you write a fast primality routine in any language, cross-check it against this one on n ≤ 200 and see where the two disagree (the `--inject` / `--注入错误` switches demonstrate a planted disagreement).
+3. **A reference semantics**: what primality looks like when allowed nothing but subtraction.
+
+Repo language note: source comments, gate scripts and the Chinese section below are in Chinese; the code and the gates are the deliverable, the prose is commentary.
+
+---
+
+## 中文正文
+
 # O14 · 减法判素内核（Subtractive Primality Kernel）
 
 一个**零公理、纯减法**的判素 / 偶数表出计数内核，用 Lean 4 写成，配七道自动门 + 冻结链 + 两套独立实现对撞。
