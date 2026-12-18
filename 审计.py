@@ -17,9 +17,11 @@ import io, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "O14.lean")
 WL = os.path.join(HERE, "公理白名单.tsv")
-PROBE = os.path.join(HERE, "_审计探针.lean")
+# 探针文件名在 Windows 上必须是纯 ASCII：Windows 的 CRT 把 argv 按当前 ANSI 代码页
+# 交给子进程，中文文件名传进 lean 会变成 _??????.lean，报"文件不存在"。
+PROBE = os.path.join(HERE, "_审计探针.lean" if os.name != "nt" else "_probe_audit.lean")
 ENV = dict(os.environ)
-ENV["PATH"] = os.path.expanduser("~/.elan/bin") + ":" + ENV.get("PATH", "")
+ENV["PATH"] = os.path.expanduser("~/.elan/bin") + os.pathsep + ENV.get("PATH", "")
 
 
 def decls():
@@ -36,7 +38,7 @@ def measure(names):
         "import O14\n" + "".join(f"#print axioms O14.{n}\n" for n in names)
     )
     r = subprocess.run(["lake", "env", "lean", os.path.basename(PROBE)],
-                       cwd=HERE, env=ENV, capture_output=True, text=True, timeout=1800)
+                       cwd=HERE, env=ENV, capture_output=True, encoding="utf-8", errors="replace", timeout=1800)
     txt = r.stdout + r.stderr
     res = {}
     for ln in txt.splitlines():

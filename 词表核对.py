@@ -13,9 +13,10 @@ import io, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 GLOSS = os.path.join(HERE, "词表.tsv")
 SRC = os.path.join(HERE, "O14.lean")
-PROBE = os.path.join(HERE, "_词表探针.lean")
+# Windows 上探针名必须 ASCII（CRT 按 ANSI 代码页传 argv，中文名会变成 _??????.lean）
+PROBE = os.path.join(HERE, "_词表探针.lean" if os.name != "nt" else "_probe_gloss.lean")
 ENV = dict(os.environ)
-ENV["PATH"] = os.path.expanduser("~/.elan/bin") + ":" + ENV.get("PATH", "")
+ENV["PATH"] = os.path.expanduser("~/.elan/bin") + os.pathsep + ENV.get("PATH", "")
 
 
 ALIAS = {"三件套": "propext, Classical.choice, Quot.sound"}
@@ -52,7 +53,7 @@ def main():
         "import O14\n" + "".join(f"#print axioms O14.{r[2]}\n" for r in rows))
     try:
         r = subprocess.run(["lake", "env", "lean", os.path.basename(PROBE)],
-                           cwd=HERE, env=ENV, capture_output=True, text=True, timeout=1800)
+                           cwd=HERE, env=ENV, capture_output=True, encoding="utf-8", errors="replace", timeout=1800)
         txt = r.stdout + r.stderr
     finally:
         if os.path.exists(PROBE):

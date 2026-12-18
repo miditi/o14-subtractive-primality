@@ -22,15 +22,25 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# 依赖图.lean 是中文名；Windows 上先复制成 ASCII 名再喂给 lean（CRT 会把中文 argv 变成 ???）
 PROBE = os.path.join(HERE, "依赖图.lean")
+RUN = PROBE if os.name != "nt" else os.path.join(HERE, "_depgraph.lean")
 PIN = os.path.join(HERE, "依赖图.tsv")
 ENV = dict(os.environ)
-ENV["PATH"] = os.path.expanduser("~/.elan/bin") + ":" + ENV.get("PATH", "")
+ENV["PATH"] = os.path.expanduser("~/.elan/bin") + os.pathsep + ENV.get("PATH", "")
 
 
 def measure():
-    r = subprocess.run(["lake", "env", "lean", os.path.basename(PROBE)],
-                       cwd=HERE, capture_output=True, text=True, env=ENV, timeout=1800)
+    if RUN != PROBE:
+        import shutil
+        shutil.copyfile(PROBE, RUN)
+    try:
+        r = subprocess.run(["lake", "env", "lean", os.path.basename(RUN)],
+                           cwd=HERE, capture_output=True, encoding="utf-8", errors="replace",
+                           env=ENV, timeout=1800)
+    finally:
+        if RUN != PROBE and os.path.exists(RUN):
+            os.remove(RUN)
     rows = {}
     for ln in (r.stdout or "").splitlines():
         parts = ln.split("\t")
