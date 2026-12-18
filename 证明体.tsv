@@ -1,0 +1,236 @@
+# 名字	指纹	证明体（归一化后前 100 字）
+subCnt_step	21bfd974214f	by rw [subCnt] simp only [h1, h2, and_self, dite_eq_left]
+subCnt_zero_of_lt	3f517da74b11	by rw [subCnt] simp only [show ¬(0 < m ∧ m ≤ r) by omega, dite_eq_right, not_false_iff]
+subCnt_mul_le	78126df1884f	by intro r induction r using Nat.strongRecOn with | _ r ih => by_cases hr : m ≤ r · have hs := subCn
+rem_lt	31590f1b4087	by intro r induction r using Nat.strongRecOn with | _ r ih => by_cases hr : m ≤ r · have hs := subCn
+subCnt_spec	ea9d7f32b1ca	by have h1 := subCnt_mul_le hm r unfold rem exact ⟨(Nat.add_sub_of_le h1).symm, rem_lt hm r⟩ /-! ###
+subCnt_mul	8b0ca00b83fc	by intro k induction k with | zero => rw [Nat.zero_mul] exact subCnt_zero_of_lt (by omega) | succ k 
+compositeSub_imp_mul	5bfff8879c0b	by obtain ⟨m, hm2, hk, hrem⟩ := h refine ⟨subCnt m n, m, hk, hm2, ?_⟩ have := subCnt_spec (m := m) (
+mul_imp_compositeSub	638df7c2e1f0	by refine ⟨m, hm, ?_, ?_⟩ · rw [h, subCnt_mul (by omega)] exact hk · unfold rem rw [h, subCnt_mul (b
+compositeSub_iff_mul	3bbd744f7424	by constructor · exact compositeSub_imp_mul · rintro ⟨k, m, hk, hm, h⟩ exact mul_imp_compositeSub hk
+compositeSub_imp_dvd	d3e2f488d4de	by obtain ⟨k, m, hk, hm, hn⟩ := (compositeSub_iff_mul n).mp h have h3m : m < 3 * m := by omega have 
+dvd_imp_compositeSub	6603405b360d	by obtain ⟨c, hc⟩ := h3 rcases c with _ | _ | _ | c · rw [Nat.mul_zero] at hc; omega · rw [Nat.mul_o
+compositeSub_iff_dvd	ed607752dd27	by constructor · exact compositeSub_imp_dvd · rintro ⟨d, h1, h2, h3⟩ exact dvd_imp_compositeSub h1 h
+modBySub_step	7df7f35a87b1	by rw [modBySub] simp only [h1, h2, and_self, dite_eq_left]
+modBySub_stop	040a26050676	by rw [modBySub] exact dif_neg h
+modBySub_eq_rem	16681c5e7983	by intro r induction r using Nat.strongRecOn with | _ r ih => by_cases hr : m ≤ r · have hs : modByS
+modBySub_mul_self	343bbcd395aa	by rw [modBySub_eq_rem hm] unfold rem rw [subCnt_mul hm] omega /-- **盲区 8 结案**：判据可以完全不用乘法写出来。 `*` 只出
+compositeSub_mulFree	587fbe075f09	by constructor · rintro ⟨m, hm, hk, hr⟩ exact ⟨m, hm, hk, by rw [modBySub_eq_rem (by omega)]; exact 
+survives_iff	81137256f790	by constructor · intro h hc obtain ⟨m, hm, hk, hr⟩ := (compositeSub_mulFree n).mp hc exact h ⟨m, hm,
+sq_stop_iff	7d3ed2dc4f1c	by obtain ⟨hN, hr⟩ := subCnt_spec (m := d) (r := N) hd constructor · intro hsq rcases Nat.lt_or_ge (
+three_not_composite	9c6db105a2a7	by intro h obtain ⟨k, m, hk, hm, hn⟩ := (compositeSub_iff_mul 3).mp h have hge : 3 * 2 ≤ k * m := Na
+eleven_not_composite	c7604a69d975	by intro h obtain ⟨k, m, hk, hm, hn⟩ := (compositeSub_iff_mul 11).mp h have hm3 : m ≤ 3 := by rcases
+thirteen_not_composite	c064745526ba	by intro h obtain ⟨k, m, hk, hm, hn⟩ := (compositeSub_iff_mul 13).mp h have hm4 : m ≤ 4 := by rcases
+layer_separation	059f2b152fd5	by refine ⟨by decide, ?_, thirteen_not_composite⟩ unfold PairwiseNe decide /-- 13 在槽位层仍可保留：1 + 5 + 7
+thirteen_has_good_rep	fb2a555a09f7	by left exact ⟨1, 5, 7, by decide, by decide, by decide, ⟨by decide, by decide, by decide⟩, by decid
+two_not_in_domain	9ff81230a310	by unfold InDomain; omega
+two_not_composite	b5e2e59e3df0	by intro h obtain ⟨k, m, hk, hm, hn⟩ := (compositeSub_iff_mul 2).mp h have hge : 3 * 2 ≤ k * m := Na
+one_not_composite	038d1fd75ab3	by intro h obtain ⟨k, m, hk, hm, hn⟩ := (compositeSub_iff_mul 1).mp h have hge : 3 * 2 ≤ k * m := Na
+three_ones_blocked	d552d2f757a7	⟨by decide, three_not_composite⟩ /-! ### 盲区 5：k 不只 3 -/ /-- 只看"三份相同"这一层：n = 3 * m。 -/
+three_imp_composite	3cbcb7627f63	by obtain ⟨m, hm, hn⟩ := h exact mul_imp_compositeSub (k := 3) (m := m) (by decide) hm hn
+twentyFive_needs_five	af077da7ac88	by refine ⟨mul_imp_compositeSub (k := 5) (m := 5) (by decide) (by decide) rfl, ?_⟩ rintro ⟨m, hm, hn
+twentyFive_k_is_five	e983b43dd9b0	subCnt_mul (by omega) 5 /-! ### 盲区 6：个位 5 -/
+five_mul_add	53104f5896e4	by rw [Nat.add_mul, Nat.one_mul] have h : 2 * q * 5 = 10 * q := by rw [Nat.mul_assoc, Nat.mul_comm q
+modBySub_ends5	e8ff50108009	by have hkey : n = (2 * q + 1) * 5 := by rw [five_mul_add]; omega rw [hkey] exact modBySub_mul_self 
+ends5_composite	3f1dcf3f80eb	by have h0 : 10 * (n / 10) + n % 10 = n := Nat.div_add_mod n 10 have h : n = 10 * (n / 10) + 5 := by
+subCnt_zero_of_not_pos	3f517da74b11	by rw [subCnt] simp only [show ¬(0 < m ∧ m ≤ r) by omega, dite_eq_right, not_false_iff]
+mod_two_cases	f4208450c3f4	by have h := Nat.mod_lt a (by decide : 0 < 2) omega
+odd_add_two	24fafbb7d1cc	by have h2 := Nat.add_mod d 2 2 rw [h] at h2 rw [h2]
+odd_of_mul	c970da4c7d7e	by have hm : a * b % 2 = a % 2 * (b % 2) % 2 := Nat.mul_mod a b 2 rw [h] at hm rcases mod_two_cases 
+odd_of_mul_right	c590180dbc1b	by rw [Nat.mul_comm] at h exact odd_of_mul h /-- 纯减法试除：n 里能减出几个 d、剩多少。返回 (份数, 余数)。 递推只有 `n - d`，计数只有
+subDivMod_eq	299238e0731f	by induction n using Nat.strongRecOn with | _ n ih => by_cases h : 0 < d ∧ d ≤ n · have hs : subDivM
+dvd_imp_rem_zero	9b331ade4ff1	by obtain ⟨c, rfl⟩ := h unfold rem rcases Nat.eq_zero_or_pos e with he | he · subst he simp · rw [Na
+lt_of_sq_lt	c4e4f08524ad	by rcases Nat.eq_zero_or_pos a with ha | ha · subst ha; omega · have h2 : a * 1 ≤ a * a := Nat.mul_l
+lt_of_sq_lt_sq	c98d7930e35a	by rcases Nat.lt_or_ge a d with hlt | hge · exact hlt · have h2 : d * d ≤ a * a := Nat.mul_le_mul hg
+composite_odd_factor	4544b5656dc7	by obtain ⟨k, m, hk, hm, hn⟩ := (compositeSub_iff_mul n).mp hc have hm3 : 3 ≤ m := by have ho : m % 
+primeAux_forward	3c8ee49ff7ca	by intro fuel induction fuel with | zero => intro d hd3 hdodd hfuel hinv h hc obtain ⟨a, b, ha3, hb3
+primeAux_backward	6076e4a2e038	by intro fuel induction fuel with | zero => intro d _ _ _; rfl | succ fuel ih => intro d hd3 hfuel h
+isPrimeSub_correct	a8c3d8a03bd7	by unfold isPrimeSub constructor · exact primeAux_forward n hodd n 3 (by decide) (by decide) (by ome
+seven_not_composite	88ccabaa01c3	by intro h obtain ⟨k, m, hk, hm, hn⟩ := (compositeSub_iff_mul 7).mp h have hm2 : m ≤ 2 := by rcases 
+nine_composite	789ec5970466	mul_imp_compositeSub (k := 3) (m := 3) (by decide) (by decide) rfl
+fifteen_composite	ec9ebd7f3396	mul_imp_compositeSub (k := 3) (m := 5) (by decide) (by decide) rfl
+twentyOne_composite	b750f9591909	mul_imp_compositeSub (k := 3) (m := 7) (by decide) (by decide) rfl
+twentyFive_composite	6535e8caeaf5	mul_imp_compositeSub (k := 5) (m := 5) (by decide) (by decide) rfl
+oneTwentyOne_composite	f3bd1c0b352e	mul_imp_compositeSub (k := 11) (m := 11) (by decide) (by decide) rfl
+isPrimeSub_verdict_false	4fd27ae11634	by have h : isPrimeSub n ≠ true := fun ht => ((isPrimeSub_correct hn3 hodd).mp ht) hc cases hb : isP
+isPrimeSub_verdict_true	2b1583dbbf47	(isPrimeSub_correct hn3 hodd).mpr hc
+mod_two_add_one	ef4e4c77aae7	by have hh := Nat.add_mod a 1 2 rw [h] at hh rw [hh] /-- 减法奇性 ⇒ 标准奇性（这是规范层的桥，只用于证明，不进算子）。 -/
+isOddSub_imp	8add71e72c91	by have hr : rem 2 n = 1 := by rw [← modBySub_eq_rem (by decide : 0 < 2)]; exact h have hs : n = sub
+isPrimeSub_correct_sub	dea92d18dd0e	isPrimeSub_correct hn3 (isOddSub_imp hodd) /-! ### 槽位层：两项 / 三项，互异只属于三层 -/ /-- 两项层（Euler 版）：两个素数 ≥ 2 
+goldbach2_four	95151c46a6b7	⟨2, 2, by decide, by decide, by decide⟩ /-- **4 是例外，但不是"边角"，是互异筛子下移到两项层的直接代价**：4 只能 2+2。 -/
+four_needs_repeat	850978e18068	by rintro ⟨P, Q, hP, hQ, hne, heq⟩ have hP2 : P = 2 := by omega have hQ2 : Q = 2 := by omega exact h
+six_false_distinct	9f7c0aa2841f	⟨2, 4, by decide, by decide, by decide, by decide⟩ /-- 6 唯一的两素数写法 3+3 是不互异的：`Goldbach2 6` 靠 3+3。 -/
+six_is_three_three	91e25c215edd	⟨3, 3, by decide, by decide, by decide⟩
+eight_distinct	f3503ded01f9	⟨3, 5, by decide, by decide, by decide, by decide⟩
+ten_distinct	799bf377132f	⟨3, 7, by decide, by decide, by decide, by decide⟩ /-- 三项层（原始哥德巴赫）：三项两两互异；退化支 R=0 就是"两项 + 空槽"。 -/
+nine_three_slots	079a5c6fd568	by left exact ⟨1, 3, 5, by decide, by decide, by decide, ⟨by decide, by decide, by decide⟩, by decid
+eleven_three_slots	ea72507ee7d8	by left exact ⟨1, 3, 7, by decide, by decide, by decide, ⟨by decide, by decide, by decide⟩, by decid
+four_no_exception_in_domain	30db10fb6a01	by right exact ⟨1, 3, by decide, by decide, by decide, by decide⟩ /-! ## 补丁区 IV：槽位层，谓词全部减法定义 -/ /-- 
+modBySub_two_three	5f9cfc52dc6b	by rw [modBySub_step (by decide) (by decide), modBySub_stop (by decide)]
+modBySub_two_four	c43e15e58eb2	by rw [modBySub_step (by decide) (by decide), modBySub_step (by decide) (by decide), modBySub_stop (
+modBySub_two_five	c43e15e58eb2	by rw [modBySub_step (by decide) (by decide), modBySub_step (by decide) (by decide), modBySub_stop (
+modBySub_two_seven	f3fbed69c972	by rw [modBySub_step (by decide) (by decide), modBySub_step (by decide) (by decide), modBySub_step (
+term_ge_one	a6a4a71697d8	by rcases h with h1 | ⟨h3, _⟩ · omega · omega /-- 2 不是槽位项：它既不是 1，也不满足 3 ≤ p。所以偶数层里 2 天然出局。 -/
+term_ne_two	05771ae40753	by rintro rfl rcases h with h1 | ⟨h3, _⟩ · omega · omega /-- 4 不是槽位项：4 ≥ 3 但 `modBySub 2 4 = 0`，不是奇数
+term_ne_four	842797ebb31a	by rintro rfl rcases h with h1 | ⟨h3, ho⟩ · omega · unfold IsOddSub at ho rw [modBySub_two_four] at 
+term_three	4d28ed72ebe9	Or.inr ⟨by decide, modBySub_two_three⟩
+term_five	29cd8408dce8	Or.inr ⟨by decide, modBySub_two_five⟩
+term_seven	9b89a59531b1	Or.inr ⟨by decide, modBySub_two_seven⟩ /-! ### 三项互异的最小值：所有载体都没问题，才轮到 9 -/
+three_distinct_ge_nine	174707855ae2	by rcases Nat.lt_or_ge (p + q + r) 9 with hlt | hge · omega · exact hge
+three_slot_min	bf07f9b86972	by obtain ⟨P, Q, R, hP, hQ, hR, hne, he⟩ := h unfold PairwiseNe at hne obtain ⟨npq, nqr, npr⟩ := hne
+no_three_slot_below_nine	6f8098b0398a	by intro hN have := three_slot_min hN omega /-! ### 逐例进内核（全部用减法项） -/
+nine_in_N	c17e5e6a9c62	by refine ⟨1, 3, 5, ?_, ?_, term_five, ⟨by decide, by decide, by decide⟩, by decide⟩ · exact Or.inl 
+eleven_in_N	e697a17b6b54	by refine ⟨1, 3, 7, ?_, term_three, term_seven, ⟨by decide, by decide, by decide⟩, by decide⟩ exact 
+thirteen_in_N	375b456d89fb	by refine ⟨1, 5, 7, ?_, term_five, term_seven, ⟨by decide, by decide, by decide⟩, by decide⟩ exact O
+two_in_Z	cd60b48bd37a	⟨1, 1, Or.inl rfl, Or.inl rfl, by decide⟩
+four_in_Z	5c573b02944c	⟨1, 3, Or.inl rfl, term_three, by decide⟩
+six_in_Z	66b24812f59a	⟨1, 5, Or.inl rfl, term_five, by decide⟩ /-- 3 在空槽支里没有表示：3 = P+Q，两项都 ≥1，立刻逼出 2，而 2 不是槽位项。 -/
+three_not_in_Z	d7045456132a	by rintro ⟨P, Q, hP, hQ, he⟩ have h1 := term_ge_one hP have h2 := term_ge_one hQ rcases Nat.lt_or_ge
+subtraction_path_exists	14cc0711ce5c	⟨isPrimeSub, fun n hn ho => isPrimeSub_correct_sub hn ho⟩ /-! ## 补丁区 V：两支的关系、0 的地位、范围声明 元层级声明（人工审计，不
+term_ne_zero	82cac14cc753	by have := term_ge_one h omega
+zero_not_term	93a58cc9e258	by intro h have h1 := term_ge_one h omega /-- **1+3+0 与 1+3 是同一个对象**：`+0` 只是把 R 槽的退化显式写出来， 在 Lean 里 
+Z_iff_two	56b34864d7a4	by constructor · rintro ⟨P, Q, hP, hQ, he⟩ exact ⟨P, Q, hP, hQ, by rw [he, Nat.add_zero]⟩ · rintro ⟨
+term_odd	963546edaa37	by rcases h with h1 | ⟨h3, ho⟩ · rw [h1] · exact isOddSub_imp ho
+z_is_even	41b7bd1876ae	by obtain ⟨P, Q, hP, hQ, he⟩ := h have hp := term_odd hP have hq := term_odd hQ have hpq : (P + Q) %
+n_is_odd	c3ea7c77ae16	by obtain ⟨P, Q, R, hP, hQ, hR, hne, he⟩ := h have hp := term_odd hP have hq := term_odd hQ have hr 
+N_Z_disjoint	e9211265fa17	by rintro ⟨hN, hZ⟩ have h1 := n_is_odd hN have h0 := z_is_even hZ omega /-- Z 不是 N 的子集（反例 2：Z 有，N 没有
+Z_not_subset_N	2cc67d1c2392	by refine ⟨two_in_Z, ?_⟩ intro h have := three_slot_min h omega /-- N 不是 Z 的子集（反例 9：N 有，Z 没有——9 是奇数，
+N_not_subset_Z	88ece47f307f	by refine ⟨nine_in_N, ?_⟩ intro h have := z_is_even h omega /-! ### 3 / 5 / 7 两支都没有；2 / 4 / 6 / 8 在 
+three_not_in_N	dc4fc649cd0f	by intro h have := three_slot_min h omega
+three_in_neither	67d4f9261851	by rintro (hN | hZ) · exact three_not_in_N hN · exact three_not_in_Z hZ /-- 5 两支都没有：奇数 ⇒ 不在 Z；小于 9 ⇒
+five_in_neither	23c5d738c3f5	by rintro (hN | hZ) · have := three_slot_min hN; omega · have := z_is_even hZ; omega /-- 7 同理。 -/
+seven_in_neither	e86d7da0ec8f	by rintro (hN | hZ) · have := three_slot_min hN; omega · have := z_is_even hZ; omega
+eight_in_Z	857edd5872be	⟨1, 7, Or.inl rfl, term_seven, by decide⟩ /-- 8 不在 N 支：小于 9。 -/
+eight_not_in_N	e85319aeed52	no_three_slot_below_nine (by omega) /-! ### 两项互异筛：用途是否决，不是放行 -/ /-- **两项互异筛废了**：它杀掉真解（4 = 2+2 被踢），又放
+ne_filter_broken	1834e1bdad2e	⟨four_needs_repeat, six_false_distinct⟩ /-! ### 范围声明（写进类型旁边的注释，不是定理） TermSub 的域是 `1` 与"奇数 ≥ 3"，**不含 
+six_three_three_in_Z	778604f59348	⟨3, 3, term_three, term_three, by decide⟩ /-- **域的历史坐标**：TermSub ⊆ {1} ∪ {奇数 ≥ 3}。 这正是 Goldbach 1742
+term_in_original_convention	ec591b3647f3	by rcases h with h1 | ⟨h3, ho⟩ · exact Or.inl h1 · exact Or.inr ⟨h3, isOddSub_imp ho⟩ /-! ### 永久缺角：正
+stopsAt_iff_quot	18264f993b0e	Iff.rfl /-- 停机等价于 `d² > n`：停得对，而且没有算平方根。 -/
+stopsAt_iff_sq	2231fc671da0	by constructor · intro h1 rcases Nat.lt_or_ge n (d * d) with h | h · exact h · exact absurd ((sq_sto
+primeAux_at_stop	6d17b7f1472a	by have hsq : subCnt d n < d := hs intro fuel induction fuel with | zero => rfl | succ fuel ih => ha
+primeAux_false_imp_composite	8c27ee7b663b	by intro fuel induction fuel with | zero => intro d _ h have h0 : primeAux n 0 d = true := rfl rw [h
+primeAux_fuel_irrelevant	40ddc0df34ee	by intro fuel hf by_cases hv : primeAux n fuel 3 = true · have hnc : ¬ IsCompositeSub n := primeAux_
+selfBounded_implies_bounded	eb28c3dc1048	fun _ n hd _ => h n hd /-- **两类互斥**：借了外部界的判据，不可能是自带上界的判据。 这条让 `SelfBoundedOn` 不是一个谁都满足的花名。 -/
+not_both	615ceba562b6	by obtain ⟨B, _, n, hd, _, hD, hP⟩ := h intro hS exact hP ((hS n hd).mp hD) /-- **实例**：`isPrimeSub` 
+isPrimeSub_selfBounded	5fe7a4c8adb1	fun n h => isPrimeSub_correct_sub h.1 h.2 /-- 形式的反向见证（玩具级）：`n ≤ 100` 的判据在 `n < 100` 上看着对， 到 `n = 100
+boundedToy_eq	78db80e67bfd	by unfold boundedToy by_cases h : n ≤ 100 · rw [if_pos h]; exact ⟨fun _ => h, fun _ => rfl⟩ · rw [if
+needsExternalBound_toy	50e86751abf4	by refine ⟨99, ?_, 100, trivial, by decide, ?_, by decide⟩ · intro n _ hn; rw [boundedToy_eq]; omega
+toy_not_selfBounded	8fa622759be9	not_both needsExternalBound_toy /-- **不体面的事实**：燃料耗尽那一支返回 `true`。所以 fuel 不是纯脚手架， 它是健全性参数：少给燃料，合数会被说成素
+underfuel_lies	4bacbeaeb331	⟨rfl, nine_composite⟩ /-! ### n/a-12：真反例搬不进内核 真反例是 Reams 与 Helfgott 的弱哥德巴赫形式化，主定理类型为 PlattGRH → Bina
+primeAux_eq_of_short	a7288e4606de	by intro fuel induction fuel with | zero => intro d hd h have h' : n < d := by omega have hs : subCn
+isPrimeSub'_eq	dc61f227c22e	primeAux_eq_of_short n n 3 (by decide) (by omega) /-- 主定理照旧成立（不过是借 `isPrimeSub'_eq` 转的）。 -/
+isPrimeSub'_correct	597baf19e4ef	by rw [isPrimeSub'_eq] exact isPrimeSub_correct_sub hn3 hodd /-- **谎没了**：9 在 fuel 0 时不再被说成素数。 -/
+underfuel_honest	9da052da70b4	by have h : ¬ (subCnt 3 9 < 3) := by intro hs have h33 : (3 : Nat) * 3 = 9 := by decide have hh := (
+rem_zero_iff_dvd	a374e7468697	by intro n constructor · intro hz have hspec := (subCnt_spec (m := m) (r := n) hm).1 refine ⟨subCnt 
+divBy_eq_true	1dbdfa7b9faf	by unfold DivBy by_cases h : modBySub k n = 0 · rw [ite_eq_left h]; exact ⟨fun _ => h, fun _ => rfl⟩
+divBy_selfBounded	56696e38e8f9	by intro n _ rw [divBy_eq_true, modBySub_eq_rem hk] exact rem_zero_iff_dvd hk n /-- 它的内部界是**商**：步数 ×
+div_steps_linear	461d1b707bb4	by have h := (subCnt_spec (m := k) (r := n) hk).1 calc subCnt k n * k ≤ subCnt k n * k + rem k n := 
+prePrime_not_vacuum	cfc1e73ca23a	by rcases h with h | h <;> unfold VacuumPrime at * <;> omega
+prePrime_not_battle	21c2f93b279e	by rcases h with h | h <;> unfold BattlePrime at * <;> omega
+vacuum_not_battle	613cc6a03c6c	by unfold VacuumPrime BattlePrime at *; omega /-- **接口定理**：战斗质数恰好是"域内 + 判定器说真"。 三层分类到这一步才和 `isPrimeS
+battlePrime_iff_isPrimeSub	b2e123fefdbe	by unfold BattlePrime constructor · rintro ⟨h3, ho, hnc⟩ exact ⟨h3, ho, (isPrimeSub_correct_sub h3 h
+vacuum_not_term	abcc3a027562	by unfold VacuumPrime at h subst h exact fun ht => term_ne_two ht rfl /-! 注意这条分类**不覆盖偶数 ≥4**：它们既非前质数
+fuel_threshold_linear	0ca0a76a1d2f	by rw [primeAux_eq_of_short n fuel 3 (by decide) hf, primeAux_eq_of_short n n 3 (by decide) (by omeg
+primeAux'_at_stop	50716d276b33	by have hsq : subCnt d n < d := hs intro fuel induction fuel with | zero => show (if subCnt d n < d 
+underfuel_lies_other_way	4ae74a4630de	by refine ⟨?_, eleven_not_composite⟩ have h : ¬ (subCnt 3 11 < 3) := by intro hs have h9 : (3 : Nat)
+stepsToStop_spec	066bd911ebac	by intro fuel induction fuel with | zero => intro d h have h0 : stepsToStop n 0 d = 0 := rfl rw [h0]
+stepsToStop_min	abe4d22ee3c4	by intro fuel induction fuel with | zero => intro d j hj have h0 : stepsToStop n 0 d = 0 := rfl rw [
+primeAux'_reaches_stop	85c4e76ce661	by intro fuel induction fuel with | zero => intro d hd hs have h0 : stepsToStop n 0 d = 0 := rfl rw 
+primeAux'_at_own_steps	ab6e3756f564	by intro fuel induction fuel with | zero => intro d hd hb have h0 : stepsToStop n 0 d = 0 := rfl rw 
+isPrimeSub'_tight	e7724bd4ecf3	by have hbig : subCnt (3 + 2 * n) n < 3 + 2 * n := by have h1 : n < 3 + 2 * n := by omega have h2 : 
+modBySub_two_odd	ea624fa5e3cd	by have he : 2 * (k + 1) + 3 = (2 * k + 3) + 2 := by omega rw [he, modBySub_step (by decide) (by ome
+truncated_correct_on_bound	94f499bcbee0	by unfold truncated rw [ite_eq_left hB] exact isPrimeSub_correct_sub hn3 ho /-- **反例实例**：`dom = 奇数 ≥
+needsExternalBound_truncated	0abbd2147842	by have hodd : IsOddSub 121 := by have h := modBySub_two_odd 59 have he : 2 * 59 + 3 = 121 := by dec
+not_both_bites	356e67395c6c	not_both needsExternalBound_truncated /-! ### 与 n/a-12 的关系（别混） 这条是**骨架级**反例：它证明 `NeedsExternalBound`
+three_plus_two_n_stops	b7ec50eb3655	by have h1 : n < 3 + 2 * n := by omega have h2 : 3 + 2 * n ≤ (3 + 2 * n) * (3 + 2 * n) := Nat.le_mul
+primeAux'_walk	fbd62f036701	by intro fuel induction fuel with | zero => intro d hd h show (if subCnt d n < d then true else fals
+primeAux'_walk_to_stop	6313b7259278	by intro fuel induction fuel with | zero => intro d s hd hs h hstop have hs0 : s = 0 := by omega sub
+primeAux'_lies_below_threshold	cd5729a482f3	by have hmin : ∀ j, j < fuel → ¬ (subCnt (3 + 2 * j) n < 3 + 2 * j) := by intro j hj have hlt : j < 
+primeAux'_truth_above_threshold	4d8d4581880d	by have hmin : ∀ j, j < forceSteps n → ¬ (subCnt (3 + 2 * j) n < 3 + 2 * j) := by intro j hj exact s
+threshold_exact	6c8f50ff0e58	by constructor · intro ht rcases Nat.lt_or_ge fuel (forceSteps n) with hlt | hge · have hl := primeA
+primeNF_unfold	c9a176e4fd95	by rw [primeNF.eq_1] /-- 不变量平移：已测过 `3..d-2`，且 `d` 不是因子 ⟹ 已测过 `3..d`。 （`d+1` 是偶数，奇数不可能被偶数整除。） -/
+hinv_shift	3bd668d21dda	by intro e he3 helt rcases Nat.lt_or_ge e d with hlt | hge · exact hinv e he3 hlt · by_cases hed : e
+primeNF_false_imp_composite	7c8c0a5bbaff	by intro m induction m with | zero => intro d hm hd h have hnd : n < d := by omega rw [primeNF_unfol
+primeNF_forward	62983aedb233	by intro m induction m with | zero => intro d hm hd hpd hinv h hc have hnd : n < d := by omega obtai
+primeNF_backward	6762020febb1	by intro m induction m with | zero => intro d hm hd hpd hinv have hnd : n < d := by omega rw [primeN
+isPrimeNF_correct	704a02c942b8	by constructor · intro h exact primeNF_forward n hodd (n + 1 - 3) 3 (by omega) (by decide) (by decid
+isPrimeNF_correct_sub	dc7efd29f215	isPrimeNF_correct hn3 (isOddSub_imp ho) /-- 具体求值：无 fuel 判据在 9 上一脚踩到 3 这个因子，答 `false`。 -/
+isPrimeNF_nine	e0e6c64984ec	by rw [isPrimeNF, primeNF_unfold] have hr : rem 3 9 = 0 := dvd_imp_rem_zero ⟨3, by decide⟩ have hk :
+exists_fuelless_decider	813e2c00f07b	⟨isPrimeNF, fun n h3 ho => isPrimeNF_correct_sub h3 ho⟩ /-! ## 补丁区 XV：焊接 `primeNF n 3` 与 `primeAux' 
+pathSteps_unfold	84c936fce07e	by rw [pathSteps.eq_1] /-- primeAux' 走一步（既没因子也没到停点）。 -/
+primeAux'_step	2c2cdfb01991	by have hunf : primeAux' n (f + 1) d = (if rem d n = 0 ∧ 3 ≤ subCnt d n then false else if subCnt d 
+primeAux'_at_stop'	c48be528c806	by intro fuel induction fuel with | zero => show (if subCnt d n < d then true else false) = true rw 
+no_factor_at_stop	036dd33378bd	by rintro ⟨hr, hk⟩ have hspec := subCnt_spec (m := d) (r := n) (by omega : 0 < d) have hk' : n = sub
+pathSteps_ne_stepsToStop	ec99e535b740	by constructor · rw [pathSteps_unfold, ite_eq_left hf] · have hunf : stepsToStop n (b + 1) d = (if s
+le_of_not_stop	0b216846d149	by have h1 : d ≤ subCnt d n := Nat.le_of_not_lt hs have h2 : d * d ≤ subCnt d n * d := Nat.mul_le_mu
+succ_le_of_not_stop	b002bb6ab7c1	by have h1 : d * d ≤ n := le_of_not_stop hd hs have h2 : 3 * 3 ≤ d * d := Nat.mul_le_mul hd hd have 
+measure_step	9943a4ebb719	by omega /-- **主桥**：`primeNF` 与"燃料 = 决策步数"的 `primeAux'` 逐位相同。 -/
+primeNF_eq_at_pathSteps	186c12d62fb0	by intro m induction m with | zero => intro d hm hd hdn hpd hinv have hnd : n < d := by omega have h
+primeAux'_extra_fuel	434f86dd725d	by intro m induction m with | zero => intro d fuel hm hd hdn hpd hinv hle have hnd : n < d := by ome
+pathSteps_le_stepsToStop	9d8821cb63e6	by intro m induction m with | zero => intro d b hm hd hdn h have hnd : n < d := by omega have h0 : s
+pathSteps_le_gap	fa3b41cdd6b9	by intro m induction m with | zero => intro d hm hd hdn have hnd : n < d := by omega have h0 : subCn
+primeNF_n_3_eq	c39f716647cc	by have hinv : ∀ e, 3 ≤ e → e < 3 → ¬ (rem e n = 0 ∧ 3 ≤ subCnt e n) := by intro e he3 helt; omega h
+axOmega	9c76beb4ed8b	by omega /-- 对照五：命题层面的核心引理。 -/
+axCore	80a3e9ba76de	Nat.le_of_lt h
+axWFcnt_stop	e4392067dcaf	by rw [axWFcnt] exact dite_eq_right h /-- 同一条"停"定理，结构版：只展开一层 `Nat.rec`。 -/
+axStcnt_stop	7615444ff9cd	by rw [axStcnt] exact dite_eq_right h
+scF_step	ffa5d0f718c2	by rw [scF] exact dite_eq_left ⟨h1, h2⟩
+scF_stop	e7ddeee2a265	by rw [scF] exact dite_eq_right h /-- **载体与良基版逐点相等**：燃料够（`r ≤ f`）时，结构版就是良基版。 -/
+scF_eq_subCnt	916b49667d1b	by intro r induction r using Nat.strongRecOn with | _ r ih => intro f hf by_cases hr : m ≤ r · obtai
+subCntS_eq_subCnt	ac5935a226a2	scF_eq_subCnt hm r r (Nat.le_refl r) /-- 一步推进，写成"结构版左边 + 零公理载体右边"：燃料对齐（`r - m ≤ f`）是前提。 注意：这条要付一次过路费
+subCntS_step	1c8f963ecfca	by rw [scF_step hm hr] congr 1 exact (scF_eq_subCnt hm (r - m) f hf).trans (subCntS_eq_subCnt hm (r 
+z19_collapse	4efa4202aa77	rfl /-- 格 `∅`：无原像。没有任何自然数加上 1 等于 0。 -/
+z19_no_preimage	8cfc3ba7ced6	fun ⟨_, hx⟩ => Nat.noConfusion hx /-- 格 `0`：吸收元。 -/
+z19_absorb	336da4c8227d	Nat.sub_zero n /-- 格 `1`：唯一原像。`n + 1 = 1` 只来自 `n = 0`。 -/
+z19_one_unique	eec1dee63d0d	Nat.succ.inj h
+k_open_is_rfl	a998f6c9e9ae	rfl /-- 开口是单向的：没有哪次开口能落回 `0`（`∅` 没有完成态）。 -/
+k_open_ne_zero	32c4d568b437	fun h => Nat.noConfusion h /-- 二分：每个自然数，要么是"没开口的 `0`"，要么是"开过口的产物"。 -/
+k_zero_or_succ	3a486f357989	by cases n with | zero => exact Or.inl rfl | succ m => exact Or.inr ⟨m, rfl⟩ /-- 落定靠内核归约：`subCntS 3 
+k_kernel_reduces	5a633da644c1	rfl
+isOddSub_ne_four	d8860129d129	by intro hn subst hn unfold IsOddSub at h rw [modBySub_two_four] at h exact Nat.zero_ne_one h /-- 标准
+isPrimeStd_iff_battle	06a61ff407b1	by constructor · rintro ⟨-, hstd⟩ refine ⟨h3, ho, ?_⟩ intro hc have hne4 : n ≠ 4 := fun h => isOddSu
+isPrimeStd_iff_isPrimeSub	11db97e22137	by have hb := isPrimeStd_iff_battle h3 ho have ht := battlePrime_iff_isPrimeSub (n := n) constructor
+dao_elim	e1fb25b5db96	fun h => Empty.elim h /-- 道里没有一个项：空类型没有引入规则，也没有见证。 -/
+dao_no_witness	09e2dcf525e7	fun h => h.elim (fun x => Empty.elim x) /-- 符号不是所指：`Nat.succ 0` 与 `0 + 1` 是两棵不同的符号树，同一指称，判定靠 `rfl`。 
+symbols_denote_same	5a633da644c1	rfl
+odd_91	455d7c8dc2b5	by have h := modBySub_two_odd 44 have he : 2 * 44 + 3 = 91 := by decide rw [he] at h exact h /-- 91 
+composite_91	65e0f1cc93f4	dvd_imp_compositeSub (n := 91) (d := 7) (by decide) (by decide) ⟨13, by decide⟩ (by decide) /-- 事实侧：
+std_91_false	4fcf2cdb8edf	by rintro ⟨-, hstd⟩ have h7 : (7 : Nat) ∣ 91 := ⟨13, by decide⟩ rcases hstd 7 h7 with h | h <;> omeg
+not_isPrimeSub_91	ea757f5d972a	by intro ht exact ((isPrimeSub_correct_sub (by decide) odd_91).mp ht) composite_91 /-- 符号侧落定：`isPrim
+isPrimeSub_91	31b7191ffc97	by cases hv : isPrimeSub 91 with | true => exact absurd hv not_isPrimeSub_91 | false => rfl /-- **桥第
+std_91_false_via_bridge	f4c2d6bc14a6	by intro hs have hp : isPrimeSub 91 = true := (isPrimeStd_iff_isPrimeSub (by decide) odd_91).mp hs r
+std_false_of_dvd	0ab67bfef935	by rintro ⟨-, hstd⟩ rcases hstd d hd with h | h <;> omega /-- 符号侧全称：域内奇数、有真因子 ⟹ 减法判据输出 `false`。 -/
+isPrimeSub_false_of_dvd	18965a5fb0c0	by have hc : IsCompositeSub n := dvd_imp_compositeSub h1 h2 hd (isOddSub_ne_four ho) have hnt : isPr
+std_91_false_inst	cff541a87906	std_false_of_dvd (n := 91) (d := 7) (by decide) (by decide) ⟨13, by decide⟩ /-- 91 作为实例（符号侧）：不再单独证。 
+isPrimeSub_91_inst	7e16987a4041	isPrimeSub_false_of_dvd (n := 91) (d := 7) (by decide) odd_91 (by decide) (by decide) ⟨13, by decide
+odd_9	ab710b6b7dfa	by have h := modBySub_two_odd 3 have he : 2 * 3 + 3 = 9 := by decide rw [he] at h exact h /-- 9 作为实例
+isPrimeSub_9_inst	5392e05226f0	isPrimeSub_false_of_dvd (n := 9) (d := 3) (by decide) odd_9 (by decide) (by decide) ⟨3, by decide⟩ /
+odd_15	57e7da90f570	by have h := modBySub_two_odd 6 have he : 2 * 6 + 3 = 15 := by decide rw [he] at h exact h /-- 15 作为
+isPrimeSub_15_inst	fc2f8c60cc61	isPrimeSub_false_of_dvd (n := 15) (d := 3) (by decide) odd_15 (by decide) (by decide) ⟨5, by decide⟩
+compositeSub_iff_proper_dvd	062aa5c3f0e4	by constructor · rintro ⟨m, hm2, hm3, hrem⟩ have hmpos : 0 < m := by omega obtain ⟨c, hc⟩ := (rem_ze
+four_proper_dvd	7bb5dd33dfdf	⟨2, by decide, by decide, ⟨2, by decide⟩⟩ /-- 但减法判据不认 4 是合数：`3 * 2 = 6 > 4`。 -/
+not_compositeSub_four	ee2c3a7772c9	by rintro ⟨m, hm2, hm3, hrem⟩ have hmpos : 0 < m := by omega have hspec := (subCnt_spec (m := m) (r 
+compositeSub_iff_proper_dvd_of_odd	31c24cfa425d	compositeSub_iff_proper_dvd (isOddSub_ne_four ho) /-- 减法判据双向：`isPrimeSub n = true` ⟺ 域内没有任何真因子。 -/
+isPrimeSub_iff_no_proper_dvd	7f03a6810de9	by rw [isPrimeSub_correct_sub h3 ho] exact not_congr (compositeSub_iff_proper_dvd_of_odd ho) /-- 121
+odd_121	8c2be31a546c	by have h := modBySub_two_odd 59 have he : 2 * 59 + 3 = 121 := by decide rw [he] at h exact h /-- 12
+isPrimeSub_121_inst	859611e88375	isPrimeSub_false_of_dvd (n := 121) (d := 11) (by decide) odd_121 (by decide) (by decide) ⟨11, by dec
+std_iff_no_proper_dvd	0738b1e170df	by constructor · rintro ⟨-, hstd⟩ ⟨d, h1, hlt, hd⟩ rcases hstd d hd with h | h <;> omega · intro hne
+bridge_by_shared	fc817f129a93	(std_iff_no_proper_dvd (by omega)).trans (isPrimeSub_iff_no_proper_dvd h3 ho).symm /-- 「相等」这一步本身零公理：
+proof_irrel_free	7e200be07263	Subsingleton.elim _ _ /-- 两条来路给出同一个证明对象（证明无关）。 -/
+bridge_routes_agree	c57b88ba82fa	Subsingleton.elim _ _ /-- 事实侧否定直接落到符号值 `false`：不需要给因子。 -/
+isPrimeSub_eq_false_of_not_std	95e58b20ef78	by have hnt : isPrimeSub n ≠ true := fun ht => h ((isPrimeStd_iff_isPrimeSub h3 ho).mpr ht) cases hv
+odd_77	1197086c9538	by have h := modBySub_two_odd 37 have he : 2 * 37 + 3 = 77 := by decide rw [he] at h exact h /-- 77 
+isPrimeSub_77_inst	2442106b47fc	isPrimeSub_eq_false_of_not_std (by decide) odd_77 (std_false_of_dvd (n := 77) (d := 7) (by decide) (
+comet79_by_sub	6766e2f032d3	by decide /-- 同一件事，零公理对照：`isPrimeS` 在 97 / 91 上的值。 -/
+isPrimeS_97	d831e2ab5505	by decide
+isPrimeS_91	d831e2ab5505	by decide
+pairs76_by_sub	6e3dd7c47e70	by decide /-- 有界全称：`77 ≤ n ≤ 116` 的 40 个 n，全部至少 5 对。（K 更大的实测成本见表 XXVIII 注） -/
+five_on_77_to_116	66f86fece688	by decide /-- 且这段上的最小值恰是 5（5 不只是下界，是真取到的值）。 -/
+min_77_to_116	d831e2ab5505	by decide
+pairsFrom_succ	d4850e05ba16	rfl /-- `k + m - m = k`：零公理路径（`Nat.add_sub_cancel` 会带 `propext`）。 -/
+add_sub_self	920c3f53ac53	by rw [Nat.two_mul] exact add_sub_self n n /-- 扫描引理：若 `q` 是见证，则从 `p` 扫到 `q`（燃料够）必得 ≥ 1。 -/
+two_mul_sub_self	920c3f53ac53	by rw [Nat.two_mul] exact add_sub_self n n /-- 扫描引理：若 `q` 是见证，则从 `p` 扫到 `q`（燃料够）必得 ≥ 1。 -/
+scan	f3a9feccb379	by intro p f induction f generalizing p with | zero => intro hp hsub have hzero : q - p = 0 := Nat.l
+pairsFrom_ge_one_of_witness	e8060e5160c8	by have hq2 : 2 ≤ n := Nat.le_trans hq hqn have h0n : 0 < n := Nat.lt_of_lt_of_le (by decide : 0 < 2
+pairs_ge_one_of_prime	3aec798f8829	by refine pairsFrom_ge_one_of_witness (q := n) h2 (Nat.le_refl n) ?_ rw [two_mul_sub_self n] rw [hp]
+pairs_ge_one_at_97	3a6ded13352c	pairs_ge_one_of_prime (by decide) isPrimeS_97

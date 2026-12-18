@@ -1,0 +1,41 @@
+name: 七道门验证
+on: [push, pull_request]
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: 第〇步 · 构建（内核受理）
+        run: lake build
+
+      # —— 文本层：秒级，先挡 ——
+      - name: 第一道门 · 陈述钉死（235 条签名文本，改一个字符就拒）
+        run: python3 陈述钉死.py
+
+      - name: 第二道门 · 证明体钉死（235 条证明体文本，换证法就拒）
+        run: python3 证明体钉死.py
+
+      # —— 公理层：内核 #print axioms ——
+      - name: 第三道门 · 公理审计（P2/P7 静态 + 白名单双向 + sorryAx）
+        run: python3 审计.py
+
+      - name: 第四道门 · 词表核对（词 → Lean 对象 → 定理 → 公理集）
+        run: python3 词表核对.py
+
+      - name: 第五道门 · 公理归因（每笔账必须指名来源，unknown 即拒）
+        run: python3 公理归因.py
+
+      - name: 第六道门 · 杠杆图（清账顺序可复算，并与归因表交叉对账）
+        run: python3 杠杆.py
+
+      # —— 内核依赖层：最慢，放最后 ——
+      - name: 第七道门 · 依赖图钉死（235 条定理的常量闭包，换一个常量就拒）
+        run: python3 依赖图钉死.py

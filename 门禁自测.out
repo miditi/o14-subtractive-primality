@@ -1,0 +1,19 @@
+== A. 注入 sorry
+   证据：审计报 sorryAx
+✔ 抓到   A sorry 注入  → exit 1（期望 1）
+== B. 注入自定义公理并在定理里用它
+     inject_uses	theorem	O14.inject_fake
+✔ 抓到   B 白名单外公理  → exit 1（期望 1）
+== C. 把词表引用的定理改名
+✔ 抓到   C 定理被改名  → exit 1（期望 1）
+== D. 篡改词表登记的公理集（只改表，不重建）
+     不一致：开口 / k_open_is_rfl / 登记 propext / 实测: 空
+✔ 抓到   D 词表公理集被改  → exit 1（期望 1）
+== E. 注入语法错误
+   error: O14.lean:3152:20: unexpected token '='; expected term
+✔ 抓到   E 语法错  → exit 1（期望 1）
+== F. 白名单登记得比实测宽（多登公理）
+     pairs_ge_one_at_97: 白名单 ('propext', 'Classical.choice', 'Quot.sound') → 实测 ()
+✘ 没抓到 F 白名单过宽  → exit 0（期望 1）
+
+通过 5 项，未按预期 1 项

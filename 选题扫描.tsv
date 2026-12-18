@@ -1,0 +1,401 @@
+# id	points	role	readiness	类别	开闭	摘要
+L-goldbach-blue-hecke-fiber-short-displacements	6861	target	ready	解析	开放	by classical exact let tau : ℕ → ℤ := fun j => ((Polynomial.X : Polynomial ℤ) * (∏ k ∈ Fin
+L-goldbach-red-miss-central-rough-semiprimes	6588	target	ready	解析	开放	by classical exact let twin : ℝ := ∏' p : ℕ, if p.Prime ∧ 2 < p then 1 - 1/((p : ℝ)-1)^2 e
+L-goldbach-linnik-adjacent-binary-exception-count	6519	lemma	ready	纯数论	开放	by classical exact let bad := fun m : ℕ => ¬ ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ m = p+q ∃ T : 
+L-goldbach-r32-rp-one-set	4483	lemma	ready	纯数论	开放	by classical have rP : ℕ → ℕ := fun n => ((Finset.Icc 2 n ×ˢ Finset.Icc 2 n).filter (fun x
+L-goldbach-ant-qneg7-quadrant-binary-conjecture	3312	lemma	ready	纯数论	有限/定点	by classical exact ∀ a b : ℤ, a % 2 = 0 → b % 2 = 0 → 2 ≤ a → 4 ≤ b → ∃ p q : QuadraticAlg
+L-goldbach-algf-gring-anchor-five-split-conjecture	2877	lemma	ready	纯数论	有限/定点	by classical exact ∀ p : ℕ, p.Prime → Odd p → 13 ≤ p → ∃ q r : ℕ, q.Prime ∧ r.Prime ∧ 5 < 
+L-goldbach-anfo-comet-multiplicity-five-sharp-conjecture	1823	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 77 ≤ n → 5 ≤ ((Finset.Icc 2 n).filter (fun p => p.Prime ∧ (2 *
+L-goldbach-cut-4a6a74cea6a44b6b11720817	9390		ready	解析	有限/定点	have x1 : ℝ → ℂ := fun (x1 : ℝ) => Complex.exp (↑((2 : ℝ) * Real.pi * x1) * Complex.I); ha
+L-goldbach-blue-type2-b22-far-gap-residual	5896	lemma	ready	解析	开放	by classical exact let e := fun t : ℝ => Complex.exp (((2*Real.pi*t : ℝ) : ℂ)*Complex.I) l
+L-goldbach-fixed-wheel-renewal-gap-drift	5362	lemma	ready	解析	开放	by classical exact let waiting : ℕ → ℕ → ℕ := fun N n => let S := insert (N + 1) ((Finset.
+L-goldbach-pythagorean-shift-mid-edge-overlap	5361	lemma	ready	解析	开放	by classical exact let shifts : ℕ → Finset ℕ := fun N => (Finset.Icc 1 ⌊(Real.log (N : ℝ))
+L-goldbach-cubic-split-support-wheel-least-factor-dispersion	5349	lemma	ready	解析	开放	by classical exact let split : ℕ → Prop := fun p => p.Prime ∧ (p % 7 = 1 ∨ p % 7 = 6) let 
+L-goldbach-fixed-primitive-determinant-row-dispersion	5349	lemma	ready	解析	有限/定点	by classical exact let w : ℝ → ℝ := fun x => if 1 < x ∧ x < 2 then Real.exp (-1 / ((x - 1)
+L-goldbach-near-balanced-angular-semiprime-price	5325	lemma	ready	解析	开放	by classical exact let H := fun N : ℕ => (∏' l : ℕ, if l.Prime ∧ 2 < l then (1 : ℝ) - 1 / 
+L-goldbach-quad-square-centers-linked-norm-pairs	5324	lemma	ready	解析	有限/定点	by classical exact let paired := fun m : ℕ => ((Finset.Icc 1 m).filter (fun d : ℕ => d ^ (
+L-goldbach-logarithmic-prime-banks-single-exponential-miss	5255	lemma	ready	解析	开放	by classical exact let miss : ℕ → Finset ℕ → Finset ℕ := fun X B => (Finset.Ioc (2 * X) (3
+L-goldbach-primorial-primitive-parity-block-energy	5251	lemma	ready	解析	有限/定点	by classical exact let primorial : ℕ → ℕ := fun y => ∏ p ∈ (Finset.Icc 2 y).filter Nat.Pri
+L-goldbach-six-step-error-curvature-grh-upper	5235	lemma	ready	解析	开放	by classical exact let w : ℕ → ℝ := fun p => if p.Prime then Real.log (p : ℝ) else 0 let R
+L-goldbach-moving-binary-radix-sparse-digital-exceptions	5233	lemma	ready	解析	有限/定点	by classical exact let A : ℕ → Finset ℕ := fun k => let b := 2 ^ k ((Finset.Icc 1 (k - 1))
+L-goldbach-short-square-gap-power-saving-exceptions	5225	lemma	ready	解析	开放	by classical exact let H : ℕ → ℕ := fun X => ⌈Real.rpow (X : ℝ) (1 / 12 : ℝ)⌉₊ let bad : ℕ
+L-goldbach-odd-square-centers-squarefree-product	5218	lemma	ready	纯数论	有限/定点	by classical exact let T : ℕ → ℕ := fun m => let N := 2*m^2 let L := Nat.log 2 N ((Finset.
+L-goldbach-tiny-prime-void-laplace	5216	lemma	ready	解析	有限/定点	by classical exact ∃ d X₀ : ℕ, 2 ≤ d ∧ 16 ≤ X₀ ∧ ∃ C : ℝ, 0 < C ∧ ∀ X : ℕ, X₀ ≤ X → let L 
+L-goldbach-prime-lag-clipped-deficit-cover	5215	lemma	ready	解析	有限/定点	by classical exact let r : ℕ → ℕ := fun n => ((Finset.range (n+1)).filter (fun p => p.Prim
+L-goldbach-legendre-trace-catalan-parity-annihilator	5210	lemma	ready	解析	开放	by classical exact let sym : ℤ → ℕ → ℤ := fun a l => if a % (l : ℤ) = 0 then 0 else if (∃ 
+L-goldbach-sliding-reflection-marginal-deficit	5208	lemma	ready	解析	有限/定点	by classical exact ∃ d C X₀ : ℕ, 2 ≤ d ∧ 0 < C ∧ 2 ≤ X₀ ∧ ∀ X H N : ℕ, X₀ ≤ X → H^3 ≤ X → 
+L-goldbach-primitive-norm-gap-annulus	5206	lemma	ready	纯数论	有限/定点	by classical exact ∃ C m₀ : ℕ, 0 < C ∧ 8 ≤ m₀ ∧ ∀ m : ℕ, m₀ ≤ m → 3 ∣ m → let W := (Finset
+L-goldbach-asymptotic-sieve-reflected-type-two	5203	lemma	ready	解析	开放	by classical exact ∃ K : ℝ, 0 < K ∧ ∃ N₀ : ℕ, 12 ≤ N₀ ∧ ∀ N M J : ℕ, N₀ ≤ N → Even N → let
+L-goldbach-shifted-balanced-semiprime-halfgap	5200	lemma	ready	纯数论	有限/定点	by classical exact ∃ C m₀ : ℕ, 0 < C ∧ 256 ≤ m₀ ∧ ∀ m K : ℕ, m₀ ≤ m → K^2 ≤ m → m < (K+1)^
+L-goldbach-gap-six-pair-prime-minor-fourth	5198	lemma	ready	解析	有限/定点	by classical exact let F : ℕ → ℝ → ℂ := fun X α => ∑ p ∈ (Finset.Ioc X (2*X)).filter (fun 
+L-goldbach-carry-free-prime-digit-pairs	5196	lemma	ready	纯数论	有限/定点	by classical exact ∀ b : ℕ, b.Prime → 101 ≤ b → ∃ C N₀ : ℕ, 0<C ∧ 2≤N₀ ∧ ∀ N k : ℕ, N₀≤N →
+L-goldbach-chen-factor-graph-four-cycle-debit	5193	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, 16 ≤ N₀ ∧ ∀ N : ℕ, N₀ ≤ N → Even N → let L := 1 + Nat.log 2 N
+L-goldbach-square-root-endpoint-sparsification	5188	lemma	ready	纯数论	有限/定点	by classical exact ∃ C D k X₀ : ℕ, 0 < C ∧ 0 < D ∧ 2 ≤ k ∧ 16 ≤ X₀ ∧ ∀ X : ℕ, X₀ ≤ X → ∃ A
+L-goldbach-b11-deep-far-single-dyadic-gap-budget	5024	lemma	ready	解析	开放	by classical exact let E := fun t : ℝ => Complex.exp (((2 * Real.pi * t : ℝ) : ℂ) * Comple
+L-goldbach-blue-rough-strip-small-radical-budget	4985	lemma	ready	解析	开放	by classical exact ∀ A : ℝ, 1 ≤ A → ∃ N₀ : ℕ, 4 ≤ N₀ ∧ ∀ N ≥ N₀, Even N → ((N.primeFactors
+L-goldbach-r32-sn-f-asymptotic	4484	lemma	ready	解析	有限/定点	by classical have pn : ℕ → ℕ := fun n => Nat.nth Nat.Prime (n - 1) have Sn : ℕ → AddSubmon
+L-goldbach-li-liu-bump-total-mass-under-rank	4460	conditional	ready	解析	开放	by classical exact let alpha : ℕ → ℝ := fun N => 1 / Real.log N let beta : ℝ := 1 / 8 let 
+L-goldbach-li-liu-split-twisted-pair-mass-budget	4460	conditional	ready	解析	开放	by classical exact let alpha : ℕ → ℝ := fun N => 1 / Real.log N let beta : ℝ := 1 / 8 let 
+L-goldbach-gou-dirichlet-ratios-continuation	4301	lemma	ready	解析	有限/定点	by classical exact let C₀ : ℝ := ∏' p : ℕ, if Nat.Prime p ∧ 2 < p then 1 - 1 / ((p : ℝ) - 
+L-goldbach-red2-semiprime-tail-budget-six-tenths	4284	lemma	ready	解析	开放	by classical exact let C := fun N : ℕ => (Finset.range N).filter (fun p => p.Prime ∧ N < 3
+L-goldbach-alpoge-route-erh-prime-pair-tail	4212	lemma	ready	解析	开放	(∀ (F : Type) [Field F] [NumberField F], ∃ Z : ℂ → ℂ, Differentiable ℂ Z ∧ (∀ s : ℂ, 1 < s
+L-goldbach-alpoge-route-prime-conductors	4212	lemma	ready	解析	有限/定点	by classical exact let C₀ : ℝ := ∏' p : ℕ, if Nat.Prime p ∧ 2 < p then 1 - 1 / ((p : ℝ) - 
+L-goldbach-alpoge-route-ramified-conductors	4212	lemma	ready	解析	有限/定点	by classical exact let C₀ : ℝ := ∏' p : ℕ, if Nat.Prime p ∧ 2 < p then 1 - 1 / ((p : ℝ) - 
+L-goldbach-alpoge-route-effective-ratios-tail	4211	lemma	ready	解析	有限/定点	by classical exact let C₀ : ℝ := ∏' p : ℕ, if Nat.Prime p ∧ 2 < p then 1 - 1 / ((p : ℝ) - 
+L-goldbach-alpoge-route-squarefree-conductors	4211	lemma	ready	解析	有限/定点	by classical exact let C₀ : ℝ := ∏' p : ℕ, if Nat.Prime p ∧ 2 < p then 1 - 1 / ((p : ℝ) - 
+L-goldbach-alpoge-route-ratios-radius-uniform-shifts	4097	lemma	ready	解析	有限/定点	by classical exact let ζq := fun (q : ℕ) (s : ℂ) => riemannZeta s * ∏ p ∈ q.primeFactors, 
+L-goldbach-alpoge-route-riesz-one-sided-second-moment	4059	lemma	ready	解析	有限/定点	by classical exact let C₀ : ℝ := ∏' p : ℕ, if Nat.Prime p ∧ 2 < p then 1-1/((p : ℝ)-1)^2 e
+L-goldbach-alpoge-route-riesz-low-mass-count	4056	lemma	ready	解析	有限/定点	by classical exact let R := fun N : ℕ => (∑ m ∈ Finset.range (N+1), (Real.sqrt (m : ℝ) * A
+L-goldbach-alpoge-route-ratios-sqrt-finite-zero-correlation-bound	3992	lemma	ready	解析	有限/定点	by classical exact let ζq := fun (q : ℕ) (s : ℂ) => riemannZeta s * ∏ p ∈ q.primeFactors, 
+L-goldbach-alpoge-route-ratios-sqrt-direct-parity-energy-bound	3985	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (z : ℂ), 0
+L-goldbach-alpoge-route-ratios-sqrt-concentrated-energy-lower-bound	3979	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (z : ℂ), 0
+L-goldbach-alpoge-route-ratios-sqrt-doubled-relative-residual-lower-bound	3950	lemma	ready	解析	有限/定点	by classical exact let w := fun u : ℝ => u^64*Real.exp (84*(1-u))*(Real.sinc (2*Real.pi*(u
+L-goldbach-linnik-one-carry-short-prime-first-moment	3697	lemma	ready	解析	开放	by classical exact let w : ℕ → ℝ := fun p => if p.Prime then Real.log (p : ℝ) else 0 let R
+L-goldbach-linnik-two-carry-short-prime-first-moment	3697	lemma	ready	解析	开放	by classical exact let w : ℕ → ℝ := fun p => if p.Prime then Real.log (p : ℝ) else 0 let R
+L-goldbach-alpoge-aquila-centered-mobius-polylog-moduli	3688	lemma	ready	解析	开放	by classical exact let S := fun N : ℕ => 2 * (∏' p : Nat.Primes, if 2 < p.1 then 1 - 1/((p
+L-goldbach-alpoge-aquila-large-moduli-mobius-cofactor-bilinear	3686	lemma	ready	解析	开放	by classical exact ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, 4 ≤ N₀ ∧ ∀ N ≥ N₀, Even N → let L := Real.lo
+L-goldbach-alpoge-aquila-ultralong-cofactor-vaughan-type-ii	3670	lemma	ready	解析	开放	by classical exact let B := fun (U b : ℕ) => ∑ e ∈ b.divisors.filter (fun e => U < e), (Ar
+L-goldbach-alpoge-aquila-ultralong-cofactor-high-product-dispersion	3668	lemma	ready	解析	开放	by classical exact ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, 4 ≤ N₀ ∧ ∀ N ≥ N₀, Even N → let L := Real.lo
+L-goldbach-alpoge-aquila-high-product-separated-prime-correlation	3666	lemma	ready	解析	开放	by classical exact let A := fun (N h V W U M q r : ℕ) => ∑ v ∈ q.divisors.filter (fun v =>
+L-goldbach-alpoge-aquila-high-product-source-vaughan-correlation	3660	lemma	ready	解析	开放	by classical exact let sourceII := fun (J n : ℕ) => ∑ c ∈ n.divisors.filter (fun c => J < 
+L-goldbach-alpoge-aquila-source-vaughan-crt-discrepancy	3656	lemma	ready	解析	开放	by classical exact let A := fun (N h U q v : ℕ) => ∑ d ∈ (q/v).divisors.filter (fun d => U
+L-goldbach-alpoge-aquila-source-vaughan-crt-nonzero-modes	3653	lemma	ready	解析	开放	by classical exact let A := fun (N h U q v : ℕ) => ∑ d ∈ (q/v).divisors.filter (fun d => U
+L-goldbach-alpoge-aquila-source-vaughan-crt-large-reduced-moduli	3650	lemma	ready	解析	开放	by classical exact let A := fun (N h U q v : ℕ) => ∑ d ∈ (q/v).divisors.filter (fun d => U
+L-goldbach-alpoge-aquila-source-vaughan-ramanujan-endpoints	3647	lemma	ready	解析	开放	by classical exact let A := fun (N h U q v : ℕ) => ∑ d ∈ (q/v).divisors.filter (fun d => U
+L-goldbach-alpoge-aquila-source-vaughan-ramanujan-short-row-tail	3630	lemma	ready	解析	开放	by classical exact let A := fun (N h U q v : ℕ) => ∑ d ∈ (q/v).divisors.filter (fun d => U
+L-goldbach-alpoge-aquila-source-vaughan-ramanujan-left-tail	3626	lemma	ready	解析	开放	by classical exact let A := fun (N h U q v : ℕ) => ∑ d ∈ (q/v).divisors.filter (fun d => U
+L-goldbach-alpoge-aquila-source-vaughan-ramanujan-small-gcd-tail	3599	lemma	ready	解析	开放	by classical exact let A := fun (N h U q v : ℕ) => ∑ d ∈ (q/v).divisors.filter (fun d => U
+L-goldbach-alpoge-aquila-source-vaughan-ramanujan-quotient-long-period	3591	lemma	ready	解析	开放	by classical exact let A := fun (N h U q v : ℕ) => ∑ d ∈ (q/v).divisors.filter (fun d => U
+L-goldbach-alpoge-squarefree-reflected-zero-mixed-margin	3323	lemma	ready	解析	开放	by classical exact let w : ℝ → ℝ := fun u => Real.smoothTransition (32*u-12) * Real.smooth
+L-goldbach-gou-mod-four-double-remainder	3289	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-single-remainder	3284	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-integrated-far-zeros	3277	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-proper-conductor-phase	3271	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-top-stationary-zeros	3267	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-three-prime-upper-aliases	3252	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-prime-denominator-double-errors	3239	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-prime-denominator-matched-residue	3238	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-alpoge-detective-ratios-finite-microarc-centers	3234	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-alpoge-detective-cubic-trace-lower-transfer	3233	lemma	ready	解析	有限/定点	by classical exact let rho : ℝ → ℝ := fun u => if 0 < u ∧ u < 1 then Real.exp (-1 / (u * (
+L-goldbach-gou-mod-four-balanced-multiplier-dispersion	3231	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-alpoge-detective-disc229-centered-transfer	3230	lemma	ready	解析	有限/定点	by classical exact let rho : ℝ → ℝ := fun u => if 0 < u ∧ u < 1 then Real.exp (-1 / (u * (
+L-goldbach-alpoge-detective-cubic-trace-minor-arcs	3228	lemma	ready	解析	有限/定点	by classical exact let rho : ℝ → ℝ := fun u => if 0 < u ∧ u < 1 then Real.exp (-1 / (u * (
+L-goldbach-alpoge-detective-ratios-microarc-wing-low-zeros	3228	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-alpoge-li-liu-hardy-response-gram	3228	lemma	ready	解析	开放	by classical let alpha := fun N : ℕ => 1 / Real.log (N : ℝ) let beta : ℝ := 1 / 8 let samp
+L-goldbach-anf-hlpower-conjecture-h-finiteness-open	3228	lemma	ready	纯数论	开放	by classical exact ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → (¬ ∃ k : ℕ, n = k ^ 2) → ∃ p m : ℕ, p.Prime
+L-goldbach-anf-hlpower-conjecture-k-cube-finiteness-open	3228	lemma	ready	纯数论	开放	by classical exact ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → (¬ ∃ k : ℕ, n = k ^ 3) → ∃ p m : ℕ, p.Prime
+L-goldbach-anf-hlpower-hongze-li-prime-two-prime-sq-theorem	3228	lemma	ready	纯数论	开放	by classical exact ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → ∃ p q₁ q₂ : ℕ, p.Prime ∧ q₁.Prime ∧ q₂.Prim
+L-goldbach-anf-lemoine-multiplicity-lower-open	3228	lemma	ready	解析	开放	by classical exact ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, 3 ≤ N₀ ∧ ∀ n : ℕ, N₀ ≤ n → c * ((2 * n + 1 :
+L-goldbach-anf-lemoine-odd-primes-open	3228	lemma	ready	纯数论	开放	by classical exact (¬ ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 3 ≤ p ∧ 3 ≤ q ∧ 7 = p + 2 * q) ∧ (∀ n
+L-goldbach-anf-linear-p-plus-3q-admissible-open	3228	lemma	ready	纯数论	开放	by classical exact (∀ m ∈ ({4, 10} : Finset ℕ), ¬ ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ m = p + 3
+L-goldbach-anf-minp-granville-log2-loglog-open	3228	lemma	ready	解析	开放	by classical exact ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, 8 ≤ N₀ ∧ ∀ n : ℕ, N₀ ≤ n → ∃ p : ℕ, p.Prime 
+L-goldbach-anf-minp-polylog-conjecture-open	3228	lemma	ready	解析	开放	by classical exact ∃ C A : ℝ, 0 < C ∧ 0 < A ∧ ∀ n : ℕ, 3 ≤ n → ∃ p : ℕ, p.Prime ∧ p ≤ 2 * 
+L-goldbach-anf-sparse-binary-noninteger-inequality-open	3228	lemma	ready	解析	有限/定点	by classical exact ∀ c : ℝ, 1 < c → c < 2 → ∀ ε : ℝ, 0 < ε → ∃ η₀ : ℝ, 2 ≤ η₀ ∧ ∀ η : ℝ, η
+L-goldbach-anf-sparse-ps-binary-supercritical-open	3228	lemma	ready	解析	开放	by classical exact ∀ c : ℝ, 1 < c → c < 2 → ∃ N₀ : ℕ, 2 ≤ N₀ ∧ ∀ n : ℕ, N₀ ≤ n → ∃ m₁ m₂ :
+L-goldbach-gou-mod-four-small-prime-square-multipliers	3228	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-alpoge-detective-ratios-wing-low-prime-residual	3226	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-alpoge-li-liu-hardy-variance-gram	3226	lemma	ready	解析	开放	by classical let alpha := fun N : ℕ => 1 / Real.log (N : ℝ) let beta : ℝ := 1 / 8 let samp
+L-goldbach-gou-mod-four-prime-multiplier-dispersion	3226	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-alpoge-detective-disc229-orbit-minor-arcs	3223	lemma	ready	解析	有限/定点	by classical exact let rho : ℝ → ℝ := fun u => if 0 < u ∧ u < 1 then Real.exp (-1 / (u * (
+L-goldbach-alpoge-detective-ratios-wing-high-residue-squares	3223	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-unbalanced-semiprime-dispersion	3223	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-alpoge-detective-ratios-wing-twisted-low-ordinary-prime	3219	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-friable-multiplier-dispersion	3219	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-dominant-prime-multiplier-dispersion	3218	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-alpoge-li-liu-bump-tile-phase	3217	lemma	ready	解析	开放	by classical exact let rho : ℝ → ℝ := fun u => if 0 < u ∧ u < 1 then Real.exp (-1 / (u * (
+L-goldbach-alpoge-li-liu-central-shape	3217	lemma	ready	解析	开放	by classical exact let rho : ℝ → ℝ := fun u => if 0 < u ∧ u < 1 then Real.exp (-1 / (u * (
+L-goldbach-alpoge-detective-ratios-microarc-transition-moments	3216	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-matched-two-shell-primes-short-cofactor	3213	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-lower-odd-composite-high-order	3209	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-lower-odd-composite-divisor-single-error	3206	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-lower-odd-two-prime-tensor	3203	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-lower-odd-two-prime-matched-single-error	3199	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-above-shell-centered-moebius	3198	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-above-shell-large-moebius-short-quotient	3196	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-lower-odd-transition-small-prime-contrast	3196	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-below-shell-reflected-near-primes	3193	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (z : ℂ), 0
+L-goldbach-gou-mod-four-lower-odd-transition-small-prime-double-error	3193	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-below-shell-negative-endpoint	3191	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (z : ℂ), 0
+L-goldbach-gou-mod-four-lower-odd-prime-square-lift-double-error	3191	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-alpoge-li-liu-single-window-sparse-mass	3190	lemma	ready	解析	开放	by classical exact let alpha : ℕ → ℝ := fun N => 1 / Real.log N let beta : ℝ := 1 / 8 let 
+L-goldbach-gou-mod-four-below-shell-symmetric-prime-kernel	3186	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (z : ℂ), 0
+L-goldbach-gou-mod-four-eight-prime-same-twist-double-error	3186	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-below-shell-reflected-interior-prefix	3180	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (z : ℂ), 0
+L-goldbach-gou-mod-four-sixteen-prime-quartic-double-error	3180	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-growing-dyadic-off-diagonal-double-error	3176	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-below-shell-positive-exterior-prefix	3171	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (z : ℂ), 0
+L-goldbach-gou-mod-four-lower-dyadic-parity-diagonal	3168	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-gou-mod-four-wider-microarc-stationary-zero-pairs	3163	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (D : ℕ) [NeZero D] (χ : DirichletCharacter ℂ D) (z : ℂ), 0
+L-goldbach-alpoge-li-liu-single-window-prefix	3160	lemma	ready	解析	有限/定点	by classical exact let alpha : ℕ → ℝ := fun N => 1 / Real.log N let beta : ℝ := 1 / 8 let 
+L-goldbach-alpoge-li-liu-average-window-prefix	3157	lemma	ready	解析	有限/定点	by classical exact let alpha : ℕ → ℝ := fun N => 1 / Real.log N let beta : ℝ := 1 / 8 let 
+L-goldbach-alpoge-li-liu-inner-phase-mass	3145	lemma	ready	解析	有限/定点	by classical exact let k : ℕ → ℕ := fun N => max 1 ⌊(Real.log (N : ℝ)) ^ 2⌋₊ let phase : ℕ
+L-goldbach-alpoge-li-liu-nine-harmonic-signed-tail	3138	lemma	ready	解析	有限/定点	by classical exact let k : ℕ → ℕ := fun N => max 1 ⌊(Real.log (N : ℝ)) ^ 2⌋₊ let angle : ℕ
+L-goldbach-alpoge-li-liu-nine-harmonic-zero-mode	3137	lemma	ready	解析	有限/定点	by classical exact let localGRH : ℕ → Prop := fun N => ∀ (d : ℕ) (_ : NeZero d), d ∣ N → ∀
+L-goldbach-alpoge-li-liu-nine-harmonic-zero-mod3-multiple	3133	lemma	ready	解析	有限/定点	by classical exact let localGRH : ℕ → Prop := fun N => ∀ (d : ℕ) (_ : NeZero d), d ∣ N → ∀
+L-goldbach-alpoge-li-liu-nine-harmonic-zero-mod3-unit	3133	lemma	ready	解析	有限/定点	by classical exact let localGRH : ℕ → Prop := fun N => ∀ (d : ℕ) (_ : NeZero d), d ∣ N → ∀
+L-goldbach-alpoge-li-liu-fixed-smooth-zero-moment-gap	3127	lemma	ready	解析	有限/定点	by classical exact let localGRH : ℕ → Prop := fun N => ∀ (d : ℕ) (_ : NeZero d), d ∣ N → ∀
+L-goldbach-alpoge-li-liu-fixed-smooth-noncentral-gap	3124	lemma	ready	解析	有限/定点	by classical exact let localGRH : ℕ → Prop := fun N => ∀ (d : ℕ) (_ : NeZero d), d ∣ N → ∀
+L-goldbach-alpoge-li-liu-fixed-smooth-rank-prime-bound	3121	lemma	ready	解析	有限/定点	by classical exact let localGRH : ℕ → Prop := fun N => ∀ (d : ℕ) (_ : NeZero d), d ∣ N → ∀
+L-goldbach-alpoge-li-liu-fixed-smooth-large-conductor-rank	3119	lemma	ready	解析	有限/定点	by classical exact let localGRH : ℕ → Prop := fun N => ∀ (d : ℕ) (_ : NeZero d), d ∣ N → ∀
+L-goldbach-alpoge-li-liu-fixed-smooth-negative-prime-tail	3117	lemma	ready	解析	有限/定点	by classical exact let localGRH : ℕ → Prop := fun N => ∀ (d : ℕ) (_ : NeZero d), d ∣ N → ∀
+L-goldbach-alpoge-li-liu-fixed-smooth-height-cutoff-gap	3108	lemma	ready	解析	有限/定点	by classical exact let localGRH : ℕ → Prop := fun N => ∀ (d : ℕ) (_ : NeZero d), d ∣ N → ∀
+L-goldbach-weak-chen-hnine-natural-endpoint-mean	3108	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ε < 1/10 → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, 16 ≤ N₀ ∧ ∀ N ≥ 
+L-goldbach-alpoge-smooth-nonreal-negative-prime-tail	3067	lemma	ready	解析	有限/定点	by classical exact let localGRH : ℕ → Prop := fun N => ∀ (d : ℕ) (_ : NeZero d), d ∣ N → ∀
+L-goldbach-alpoge-smooth-multiple-central-rank-prime	3066	lemma	ready	解析	有限/定点	by classical exact let localGRH : ℕ → Prop := fun N => ∀ (d : ℕ) (_ : NeZero d), d ∣ N → ∀
+L-goldbach-alpoge-smooth-simple-central-rank-prime	3066	lemma	ready	解析	有限/定点	by classical exact let localGRH : ℕ → Prop := fun N => ∀ (d : ℕ) (_ : NeZero d), d ∣ N → ∀
+L-goldbach-algf-gring-quadratic-ideal-nonvanishing-conjecture	2886	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, Even n → 14 ≤ n → ∃ p₁ q₁ p₂ q₂ : ℕ, p₁.Prime ∧ q₁.Prime ∧ p₂.
+L-goldbach-ck-sqrt-unconditional-liouville	2866	lemma	ready	解析	有限/定点	by classical exact ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 3 ≤ N → |∑ n ∈ Finset.range 
+L-goldbach-algf-real-zsqrt-six-tp-binary-conjecture	2855	lemma	ready	纯数论	有限/定点	by classical exact ∃ N : ℕ, ∀ z : Zsqrtd 6, 0 < z.re → 0 < z.norm → Even z.re → (N : ℤ) ≤ 
+L-goldbach-algf-gring-lemoine-downward-anchor-conjecture	2850	lemma	ready	纯数论	有限/定点	by classical exact (¬ ∃ q r : ℕ, q.Prime ∧ r.Prime ∧ 3 < q ∧ 3 < r ∧ q < 7 ∧ r < 7 ∧ q + 2
+L-goldbach-algf-cubic-zcbrt-two-mitsui-tp-binary-conjecture	2849	lemma	ready	纯数论	有限/定点	by classical exact ∃ N : ℕ, ∀ a b c : ℤ, Even a → (N : ℤ) ≤ a ^ 3 + 2 * b ^ 3 + 4 * c ^ 3 
+L-goldbach-algf-noncomm-octavian-pos-orthant-binary-conjecture	2844	lemma	ready	解析	有限/定点	by classical exact ∃ K : ℕ, ∀ w : Fin 8 → ℤ, (∀ i : Fin 8, (K : ℤ) < w i) → ∃ (y z : Fin 8
+L-goldbach-alpoge-probe-crowding-scale	2801	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-dispersed-volume	2801	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-fold-uniform-profile	2801	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-probe-jacobian-log	2801	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-probe-log-product-profile	2801	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-probe-product-first-correction	2801	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-probe-reciprocal-separation	2801	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-sliding-power-gap	2801	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-angular-complement-parity	2799	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-central-height-loss	2799	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-high-jacobian-radical	2799	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-irrational-pair-wave	2799	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-jacobian-parity	2799	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-probe-paired-sum-cover	2799	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-predecessor-parity	2799	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-probe-predecessor-square-loss	2799	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-product-successor-sign	2799	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-square-shift-correlations	2799	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-third-volume	2799	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-two-shift-radical	2799	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-unit-cubic-omega	2799	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-probe-bias-quadratic-budget	2795	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-coprime-step-split	2795	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-critical-root-defect	2795	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-depth-tail-jacobian	2795	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-dyadic-exact-depth	2795	lemma	ready	解析	开放	by classical exact ∀ k : ℕ, 2 ≤ k → ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → 
+L-goldbach-alpoge-probe-local-depth-profile	2795	lemma	ready	解析	开放	by classical exact ∀ p k : ℕ, p.Prime → 2 < p → 0 < k → ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ
+L-goldbach-alpoge-probe-local-product-fibres	2795	lemma	ready	解析	开放	by classical exact ∀ p : ℕ, p.Prime → 2 < p → ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+L-goldbach-alpoge-probe-product-character-bias	2795	lemma	ready	解析	开放	by classical exact ∀ p : ℕ, p.Prime → 2 < p → ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+L-goldbach-alpoge-probe-squarefree-jacobian	2795	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-probe-unit-short-moduli	2795	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc 1 (N-1)).filt
+L-goldbach-alpoge-research-contact-mixed	2784	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-contact-odd-product	2784	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-contact-sieve-tuple	2784	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-contact-squarefree-twins	2784	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-roth-arch-dyadic	2784	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-roth-beatty-gap	2784	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-roth-competing-places	2784	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-roth-cubic-balance	2784	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-roth-moving-window	2784	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-artin-bisplit	2783	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-artin-common-lift	2783	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-artin-least-root	2783	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-artin-nonsplit-window	2783	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-centered-geometric-packets	2781	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-fekete-reflected-capacity	2781	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-harmonic-predecessors	2781	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-lagrange-node-stability	2781	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-polynomial-norming-set	2781	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-predecessor-expander	2781	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-predecessor-modular-products	2781	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-prime-matrix-determinant-six	2781	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-regular-square-lifts	2781	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-residue-interpolation-rank	2781	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-rough-complement-surplus	2781	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let Ω : ℕ → ℕ := fun m => ∑ p ∈ m.
+L-goldbach-alpoge-research-shifted-interpolation-support	2781	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-visible-small-ratios	2781	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-double-power-pair	2760	lemma	ready	纯数论	有限/定点	by classical exact ∃ C : ℕ, ∀ p q r s i j k l : ℕ, p.Prime → q.Prime → r.Prime → s.Prime →
+L-goldbach-alpoge-research-frey-j-denominator	2760	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let R : ℕ → ℝ := fun n => ((∏ p ∈ 
+L-goldbach-alpoge-research-height-subpower	2760	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let R : ℕ → ℝ := fun n => ((∏ p ∈ 
+L-goldbach-alpoge-research-mixed-seventh-cubic	2760	lemma	ready	纯数论	有限/定点	by classical exact ∃ C : ℕ, ∀ a b c d : ℕ, 0<a → 0<b → 0<c → 0<d → Nat.gcd (Nat.gcd a b) (
+L-goldbach-alpoge-research-seventh-separation	2760	lemma	ready	纯数论	有限/定点	by classical exact ∀ a b c d : ℕ, 0<a → 0<b → 0<c → 0<d → Nat.gcd (Nat.gcd a b) (Nat.gcd c
+L-goldbach-alpoge-research-contact-branch-square	2758	lemma	ready	解析	开放	by classical exact ∀ p : ℕ, p.Prime → 5 ≤ p → ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+L-goldbach-alpoge-research-contact-neighbour-lcm	2758	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-contact-valuation-covariance	2758	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-contact-valuation-law	2758	lemma	ready	解析	开放	by classical exact ∀ p k : ℕ, p.Prime → 1 ≤ k → ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N
+L-goldbach-alpoge-research-roth-convergent-count	2758	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-research-roth-pell-primes	2758	lemma	ready	解析	有限/定点	by classical exact ∀ B : ℕ, ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 2 < p ∧ 2 < q ∧ B < q ∧ |(p:ℝ)^
+L-goldbach-alpoge-research-roth-rotations	2758	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-pythagorean-shift-arbitrary-side-floor	2758	lemma	ready	解析	开放	by classical exact let shifts : ℕ → Finset ℕ := fun N => (Finset.Icc 1 ⌊(Real.log (N : ℝ))
+L-goldbach-alpoge-research-artin-cross-field	2757	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-research-artin-cyclic-mix	2757	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-research-artin-gap-trace	2757	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-artin-ramified-target	2757	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-research-artin-reflection-trace	2757	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-artin-root-rotation	2757	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-research-trace-dyadic-square	2757	lemma	ready	解析	开放	by classical exact ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X → let P := (Finset.Icc (24:ℕ) X).filter Nat.P
+L-goldbach-alpoge-research-trace-large-sieve	2757	lemma	ready	解析	开放	by classical exact ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X → let P := (Finset.Icc (24:ℕ) X).filter Nat.P
+L-goldbach-alpoge-research-trace-mixed-fourth	2757	lemma	ready	解析	开放	by classical exact ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X → let P := (Finset.Icc (24:ℕ) X).filter Nat.P
+L-goldbach-alpoge-research-trace-phase-maximum	2757	lemma	ready	解析	开放	by classical exact ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X → let P := (Finset.Icc (24:ℕ) X).filter Nat.P
+L-goldbach-alpoge-research-trace-rank-one	2757	lemma	ready	解析	开放	by classical exact ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X → let P := (Finset.Icc (24:ℕ) X).filter Nat.P
+L-goldbach-alpoge-research-trace-root-log	2757	lemma	ready	解析	开放	by classical exact ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X → let P := (Finset.Icc (24:ℕ) X).filter Nat.P
+L-goldbach-alpoge-research-trace-short-variation	2757	lemma	ready	解析	开放	by classical exact ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X → let P := (Finset.Icc (24:ℕ) X).filter Nat.P
+L-goldbach-alpoge-research-trace-small-divisors	2757	lemma	ready	解析	开放	by classical exact ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X → let P := (Finset.Icc (24:ℕ) X).filter Nat.P
+L-goldbach-alpoge-research-trace-twin	2757	lemma	ready	解析	开放	by classical exact ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X → let P := (Finset.Icc (24:ℕ) X).filter Nat.P
+L-goldbach-alpoge-research-critical-point-packet	2755	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-research-cyclotomic-parity-trace	2755	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-research-four-prime-sign-interaction	2755	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-research-hankel-relative-minor	2755	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-research-local-image-window	2755	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-research-logarithmic-pair-energy	2755	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-research-mesoscopic-log-potential	2755	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-mobius-complement-progression	2755	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let Ω : ℕ → ℕ := fun m => ∑ p ∈ m.
+L-goldbach-alpoge-research-mobius-sophie-joint	2755	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-moment-direction-floor	2755	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-parabolic-distance-energy	2755	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-parity-under-factor-cut	2755	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-research-predecessor-circle-spectrum	2755	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-quadratic-complete-bias	2755	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-quotient-line-cap	2755	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-reflected-gap-void	2755	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-research-reflected-kac-difference	2755	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-research-residue-cubic-fluctuation	2755	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-alpoge-research-riesz-near-diagonal	2755	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.
+L-goldbach-alpoge-research-rough-buchstab-ratio	2755	lemma	ready	解析	开放	by classical exact ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let Ω : ℕ → ℕ := 
+L-goldbach-alpoge-research-rough-mixed-affine-sign	2755	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let Ω : ℕ → ℕ := fun m => ∑ p ∈ m.
+L-goldbach-alpoge-research-successor-uniform-phase	2755	lemma	ready	解析	开放	by classical exact ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let S := (Finset.Icc (1:ℕ) (N-1)).
+L-goldbach-liu-smooth-bform	2701	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ.IsPrimi
+L-goldbach-liu-smooth-bminus	2701	lemma	ready	解析	有限/定点	by classical exact let twin : ℝ := ∏' p : ℕ, if p.Prime ∧ 2 < p then 1-1/((p : ℝ)-1)^2 els
+L-goldbach-liu-smooth-cfriedlander	2701	lemma	ready	解析	有限/定点	by classical exact let GRH := ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ.IsPrimi
+L-goldbach-fixed-even-reflected-balanced-semiprime-window-cap	2580	target	ready	解析	有限/定点	by classical exact ∀ ε : ℝ, 0 < ε → ∃ X : ℕ, 2 ≤ X ∧ ∀ x : ℕ, X ≤ x → let C : ℝ := ∏ p ∈ (
+L-goldbach-fixed-even-centered-jordan-pair-limit-at-one	2539	target	ready	解析	有限/定点	by classical exact let ν : ℝ := 1663/10000 let s : ℝ := 1 let stat := fun x : ℕ => let L :
+L-goldbach-fixed-even-fixed-jordan-pair-additive-upper-limit	2539	target	ready	解析	有限/定点	by classical exact let ν : ℝ := 1663/10000 let s : ℝ := 8000000 let stat := fun x : ℕ => l
+L-goldbach-fixed-even-direct-arithmetic-spectrum-small-set	2533	target	ready	解析	开放	by classical exact let g := fun (B y : ℝ) => ((∫ t : ℝ, (Real.exp (-Real.exp (-B)*Real.cos
+L-goldbach-fixed-even-opposite-shift-ratio-signed-sample-gap	2533	target	ready	解析	开放	by classical exact let g := fun (B y : ℝ) => ((∫ t : ℝ, (Real.exp (-Real.exp (-B)*Real.cos
+L-goldbach-fixed-even-integer-jordan-slope-critical-variance-rate	2532	target	ready	解析	有限/定点	by classical exact let ν : ℝ := 1663/10000 let stat := fun (x j : ℕ) (η : ℝ) => let L := R
+L-goldbach-fixed-even-positive-mangoldt-product-reflected-lower-bound	2532	target	ready	解析	有限/定点	by classical exact let b : ℝ := 1663/10000 let β : ℝ := 49999/100000 let s : ℝ := 8000000 
+L-goldbach-fixed-even-reflected-thirteen-factor-damped-deficit	2532	target	ready	解析	有限/定点	by classical exact ∀ ε : ℝ, 0 < ε → ∃ X : ℕ, 2 ≤ X ∧ ∀ x : ℕ, X ≤ x → let L := Real.log (x
+L-goldbach-fixed-even-separated-three-prime-box-signed-deficit	2532	target	ready	解析	有限/定点	by classical exact ∀ ε : ℝ, 0 < ε → ∃ X : ℕ, 2 ≤ X ∧ ∀ x : ℕ, X ≤ x → let L := Real.log (x
+L-goldbach-finite-circle-mangoldt-signed-complement	2426	lemma	ready	解析	有限/定点	by classical exact let H : ℕ := 10^18 let L : ℕ := 13*2^58 let C : ℕ := 4*10^18 let I := F
+L-goldbach-ogp15-cyclic	2379	lemma	ready	纯数论	有限/定点	by classical exact ∀ g d : ℕ, 2 ≤ g → 1 ≤ d → ∃ B : ℕ, ∀ (K : Type) [Field K] [NumberField
+L-goldbach-ogp15-merel	2379	lemma	ready	纯数论	有限/定点	by classical exact ∀ d : ℕ, 1 ≤ d → ∃ B : ℕ, ∀ (K : Type) [Field K] [NumberField K], Modul
+L-goldbach-ogp15-merel-order	2379	lemma	ready	纯数论	有限/定点	by classical exact ∀ d : ℕ, 1 ≤ d → ∃ B : ℕ, ∀ (K : Type) [Field K] [NumberField K], Modul
+L-goldbach-ogp15-rational	2379	lemma	ready	纯数论	有限/定点	by classical exact ∀ g d : ℕ, 2 ≤ g → 1 ≤ d → ∃ B : ℕ, ∀ (K : Type) [Field K] [NumberField
+L-goldbach-ogp01-holomorphic	2377	lemma	ready	解析	开放	by classical exact let cusp := fun (N k : ℕ) (χ : DirichletCharacter ℂ N) (a : ℕ → ℂ) => l
+L-goldbach-ogp01-prime-mass	2377	lemma	ready	解析	有限/定点	by classical exact let cusp := fun (N k : ℕ) (χ : DirichletCharacter ℂ N) (a : ℕ → ℂ) => l
+L-goldbach-ogp06-local-law	2377	lemma	ready	解析	有限/定点	by classical exact let cusp := fun (N k : ℕ) (χ : DirichletCharacter ℂ N) (a : ℕ → ℂ) => l
+L-goldbach-ogp06-model-divisor	2377	lemma	ready	解析	开放	by classical exact let cusp := fun (N k : ℕ) (χ : DirichletCharacter ℂ N) (a : ℕ → ℂ) => l
+L-goldbach-ogp06-model-square	2377	lemma	ready	解析	开放	by classical exact let cusp := fun (N k : ℕ) (χ : DirichletCharacter ℂ N) (a : ℕ → ℂ) => l
+L-goldbach-ogp06-pair	2377	lemma	ready	解析	有限/定点	by classical exact let cusp := fun (N k : ℕ) (χ : DirichletCharacter ℂ N) (a : ℕ → ℂ) => l
+L-goldbach-ogp06-square-liouville	2377	lemma	ready	解析	有限/定点	by classical exact let cusp := fun (N k : ℕ) (χ : DirichletCharacter ℂ N) (a : ℕ → ℂ) => l
+L-goldbach-ogp06-square-mobius	2377	lemma	ready	解析	有限/定点	by classical exact let cusp := fun (N k : ℕ) (χ : DirichletCharacter ℂ N) (a : ℕ → ℂ) => l
+L-goldbach-ogp16-subquotient	2377	lemma	ready	纯数论	有限/定点	by classical exact ∀ g h d : ℕ, 0 < g → 0 < h → 0 < d → ∃ N : ℕ, ∀ (K : Type) [Field K] [N
+L-goldbach-ogp14-mean	2376	lemma	ready	解析	开放	by classical exact ∀ W : WeierstrassCurve ℤ, let E := W.map (Int.castRingHom ℚ) let genera
+L-goldbach-agf-pseries-eisenstein-norm-two-free-universal-conjecture	2374	lemma	ready	纯数论	有限/定点	by classical exact ∀ f : PowerSeries (QuadraticAlgebra ℤ (-1) (-1)), ∃ g h : PowerSeries (
+L-goldbach-agf-pseries-gaussian-even-constant-binary-conjecture	2374	lemma	ready	纯数论	有限/定点	by classical exact ∀ f : PowerSeries GaussianInt, Even ((PowerSeries.coeff 0 f).re + (Powe
+L-goldbach-ogp01-angles-fixed	2374	lemma	ready	解析	有限/定点	by classical exact let cusp := fun (N k : ℕ) (χ : DirichletCharacter ℂ N) (a : ℕ → ℂ) => l
+L-goldbach-ogp01-angles-typical	2374	lemma	ready	解析	有限/定点	by classical exact let cusp := fun (N k : ℕ) (χ : DirichletCharacter ℂ N) (a : ℕ → ℂ) => l
+L-goldbach-ogp01-rms	2374	lemma	ready	解析	开放	by classical exact let B := fun f : ℕ → ℂ => (∀ n : ℕ, 0 < n → ‖f n‖ ≤ 1) ∧ ∀ a b : ℕ, 0 <
+L-goldbach-ogp16-darmon-image	2374	lemma	ready	纯数论	有限/定点	by classical exact ∀ (L : Type) [Field L] [NumberField L] [NumberField.IsTotallyReal L] (d
+L-goldbach-ogp16-darmon-index	2374	lemma	ready	纯数论	有限/定点	by classical exact ∀ (L : Type) [Field L] [NumberField L] [NumberField.IsTotallyReal L] (d
+L-goldbach-fcx-full	2363	lemma	ready	纯数论	有限/定点	by classical exact let sol := fun (x a y b z c : ℕ) => 0 < x ∧ 0 < y ∧ 0 < z ∧ 2 ≤ a ∧ 2 ≤
+L-goldbach-fcx-square-large	2363	lemma	ready	纯数论	有限/定点	by classical exact let sol := fun (x a y b z c : ℕ) => 0 < x ∧ 0 < y ∧ 0 < z ∧ 2 ≤ a ∧ 2 ≤
+L-goldbach-fcx-square-small	2363	lemma	ready	纯数论	有限/定点	by classical exact let sol := fun (x a y b z c : ℕ) => 0 < x ∧ 0 < y ∧ 0 < z ∧ 2 ≤ a ∧ 2 ≤
+L-goldbach-fcx-square-sum	2363	lemma	ready	纯数论	有限/定点	by classical exact let sol := fun (x a y b z c : ℕ) => 0 < x ∧ 0 < y ∧ 0 < z ∧ 2 ≤ a ∧ 2 ≤
+L-goldbach-fcx-values	2363	lemma	ready	纯数论	有限/定点	by classical exact let sol := fun (x a y b z c : ℕ) => 0 < x ∧ 0 < y ∧ 0 < z ∧ 2 ≤ a ∧ 2 ≤
+L-goldbach-agf-gring-pythagorean-anchor-five-conjecture	2344	lemma	ready	纯数论	有限/定点	by classical exact (¬ ∃ q r : ℕ, q.Prime ∧ r.Prime ∧ q % 4 = 1 ∧ r % 4 = 1 ∧ 5 < q ∧ 5 < r
+L-goldbach-agf-real-qreal-twentynine-unit-and-tp-binary-conjecture	2341	lemma	ready	纯数论	开放	by classical exact ((⟨2, 1⟩ : QuadraticAlgebra ℤ 7 1).norm = -1 ∧ Prime (2 : QuadraticAlge
+L-goldbach-agf-gring-one-mod-three-anchor-seven-conjecture	2340	lemma	ready	纯数论	有限/定点	by classical exact (¬ ∃ q r : ℕ, q.Prime ∧ r.Prime ∧ q % 3 = 1 ∧ r % 3 = 1 ∧ 7 < q ∧ 7 < r
+L-goldbach-agf-imag-zneg-ten-quadrant-prime-conjecture	2338	lemma	ready	纯数论	有限/定点	by classical exact ∀ a b : ℤ, Even a → 12 ≤ a → 12 ≤ b → ∃ p q : Zsqrtd (-10), Prime p ∧ P
+L-goldbach-agf-quat-one-three-pos-orthant-binary-conjecture	2338	lemma	ready	纯数论	有限/定点	by classical exact let isPosPrime13 : QuaternionAlgebra ℤ (-1) 0 (-3) → Prop := fun q => 0
+L-goldbach-agf-romanoff-gaussian-qone-spiral-linnik-conjecture	2338	lemma	ready	纯数论	有限/定点	by classical exact let isQ1OddPrime : GaussianInt → Prop := fun p => 0 < p.re ∧ 0 < p.im ∧
+L-goldbach-agf-romanoff-zsqrt-two-linnik-tp-thirtytwo-conjecture	2338	lemma	ready	纯数论	有限/定点	by classical exact let isTPPrime2 : Zsqrtd 2 → Prop := fun p => 0 < p.re ∧ 0 < p.norm ∧ Pr
+L-goldbach-agf-highdeg-zcbrt-three-pos-octant-binary-conjecture	2334	lemma	ready	纯数论	有限/定点	by classical exact let I : Ideal (Polynomial ℤ) := Ideal.span {Polynomial.X ^ 3 - Polynomi
+L-goldbach-agf-highdeg-zzeta-eight-pos-orthant-binary-conjecture	2334	lemma	ready	纯数论	有限/定点	by classical exact let I : Ideal (Polynomial ℤ) := Ideal.span {Polynomial.X ^ 4 + 1} let m
+L-goldbach-agf-highdeg-zzeta-five-pos-orthant-binary-conjecture	2334	lemma	ready	纯数论	有限/定点	by classical exact let I : Ideal (Polynomial ℤ) := Ideal.span {Polynomial.X ^ 4 + Polynomi
+L-goldbach-agf-highdeg-zzeta-twelve-pos-orthant-binary-conjecture	2334	lemma	ready	纯数论	有限/定点	by classical exact let I : Ideal (Polynomial ℤ) := Ideal.span {Polynomial.X ^ 4 - Polynomi
+L-goldbach-agf-imag-qneg-twentythree-quadrant-prime-conjecture	2334	lemma	ready	纯数论	有限/定点	by classical exact (¬ ∃ p q : QuadraticAlgebra ℤ (-6) 1, Prime p ∧ Prime q ∧ 0 < p.re ∧ 0 
+L-goldbach-agf-imag-zneg-fourteen-quadrant-prime-conjecture	2334	lemma	ready	纯数论	有限/定点	by classical exact (¬ ∃ p q : Zsqrtd (-14), Prime p ∧ Prime q ∧ 0 < p.re ∧ 0 < p.im ∧ 0 < 
+L-goldbach-agf-imag-zneg-thirteen-quadrant-prime-conjecture	2334	lemma	ready	纯数论	有限/定点	by classical exact ∀ a b : ℤ, Even (a + b) → 8 ≤ a → 8 ≤ b → ∃ p q : Zsqrtd (-13), Prime p
+L-goldbach-agf-imag-zneg-twentyone-quadrant-prime-conjecture	2334	lemma	ready	纯数论	有限/定点	by classical exact (¬ ∃ p q : Zsqrtd (-21), Prime p ∧ Prime q ∧ 0 < p.re ∧ 0 < p.im ∧ 0 < 
+L-goldbach-agf-quat-one-two-pos-orthant-five-conjecture	2334	lemma	ready	纯数论	有限/定点	by classical exact let isPosPrime12 : QuaternionAlgebra ℤ (-1) 0 (-2) → Prop := fun q => 0
+L-goldbach-agoc-cayley-eisenstein-unit-shift-twin-allplane-conjecture	2334	lemma	ready	纯数论	有限/定点	by classical exact let R3 := QuadraticAlgebra ℤ (-1) 1 let nmE : (R3 → ℤ) := fun z => z.re
+L-goldbach-agoc-cayley-gaussian-twin-two-allplane-conjecture	2334	lemma	ready	纯数论	有限/定点	by classical exact let isTwinTwoGaussianPrime : (GaussianInt → Prop) := fun p => 2 < p.nor
+L-goldbach-agoc-gring-pythagorean-primes-sixtysix-sharp-conjecture	2334	lemma	ready	纯数论	开放	by classical exact (¬ ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p % 4 = 1 ∧ q % 4 = 1 ∧ p + q = 62) ∧
+L-goldbach-agf-cayley-zneg-five-prime-graph-diameter-three-conjecture	2333	lemma	ready	纯数论	有限/定点	by classical exact ∀ z : Zsqrtd (-5), z ≠ 0 → (Even (z.re + z.im) → ∃ p₁ p₂ : Zsqrtd (-5),
+L-goldbach-agf-quat-pure-imag-pos-octant-four-binary-conjecture	2333	lemma	ready	纯数论	有限/定点	by classical exact let isPurePosPrime : Quaternion ℤ → Prop := fun q => q.re = 0 ∧ 0 < q.i
+L-goldbach-agf-romanoff-golden-linnik-tp-twentyone-conjecture	2333	lemma	ready	纯数论	有限/定点	by classical exact let isTPPrime5 : QuadraticAlgebra ℤ 1 1 → Prop := fun p => 0 < 2 * p.re
+L-goldbach-agf-romanoff-zsqrt-three-linnik-tp-sixtytwo-conjecture	2333	lemma	ready	纯数论	有限/定点	by classical exact let isTPPrime3 : Zsqrtd 3 → Prop := fun p => 0 < p.re ∧ 0 < p.norm ∧ Pr
+L-goldbach-agf-real-qreal-twentyone-tp-obstruction-free-conjecture	2330	lemma	ready	纯数论	开放	by classical exact ∃ N₀ : ℕ, ∀ z : QuadraticAlgebra ℤ 5 1, 0 < 2 * z.re + z.im → 0 < z.nor
+L-goldbach-agf-real-zsqrt-fifteen-tp-narrow-prime-conjecture	2330	lemma	ready	纯数论	开放	by classical exact ∃ N₀ : ℕ, ∀ z : Zsqrtd 15, 0 < z.re → 0 < z.norm → Even (z.re + z.im) →
+L-goldbach-agf-real-zsqrt-seven-tp-binary-conjecture	2330	lemma	ready	纯数论	开放	by classical exact ∃ N₀ : ℕ, ∀ z : Zsqrtd 7, 0 < z.re → 0 < z.norm → Even (z.re + z.im) → 
+L-goldbach-agf-real-zsqrt-ten-tp-principal-prime-conjecture	2330	lemma	ready	纯数论	开放	by classical exact ∃ N₀ : ℕ, ∀ z : Zsqrtd 10, 0 < z.re → 0 < z.norm → Even z.re → (N₀ : ℤ)
+L-goldbach-agf-highdeg-zzeta-nine-allspace-binary-conjecture	2328	lemma	ready	纯数论	有限/定点	by classical exact let I₉ : Ideal (Polynomial ℤ) := Ideal.span {Polynomial.X ^ 6 + Polynom
+L-goldbach-agf-highdeg-zzeta-twelve-allspace-binary-conjecture	2328	lemma	ready	纯数论	有限/定点	by classical exact let I : Ideal (Polynomial ℤ) := Ideal.span {Polynomial.X ^ 4 - Polynomi
+L-goldbach-agf-imag-zneg-ten-irreducible-allplane-conjecture	2328	lemma	ready	纯数论	有限/定点	by classical exact ∀ z : Zsqrtd (-10), ∃ u v : Zsqrtd (-10), Irreducible u ∧ Irreducible v
+L-goldbach-agf-imag-zneg-thirteen-irreducible-allplane-conjecture	2328	lemma	ready	纯数论	有限/定点	by classical exact ∀ z : Zsqrtd (-13), ∃ u v : Zsqrtd (-13), Irreducible u ∧ Irreducible v
+L-goldbach-agf-quat-one-three-pos-orthant-ternary-conjecture	2328	lemma	ready	纯数论	有限/定点	by classical exact let isPosPrime13 : QuaternionAlgebra ℤ (-1) 0 (-3) → Prop := fun q => 0
+L-goldbach-agf-quat-two-three-ramanujan-pos-orthant-five-conjecture	2328	lemma	ready	纯数论	有限/定点	by classical exact let isPosPrime23 : QuaternionAlgebra ℤ (-2) 0 (-3) → Prop := fun q => 0
+L-goldbach-agf-gring-sexy-prime-coupled-goldbach-conjecture	2324	lemma	ready	纯数论	开放	by classical exact ∃ N₀ : ℕ, ∀ n : ℕ, Even n → N₀ ≤ n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ (q 
+L-goldbach-agoc-imag-zneg-fortyone-allplane-prime-iff-conjecture	2321	lemma	ready	纯数论	有限/定点	by classical exact ∀ z : Zsqrtd (-41), (∃ p q : Zsqrtd (-41), Prime p ∧ Prime q ∧ p + q = 
+L-goldbach-agf-highdeg-shanks-seven-tp-obstruction-free-binary-conjecture	2320	lemma	ready	纯数论	开放	by classical exact let I : Ideal (Polynomial ℤ) := Ideal.span {Polynomial.X ^ 3 + Polynomi
+L-goldbach-agf-real-qreal-thirtythree-tp-binary-conjecture	2320	lemma	ready	纯数论	开放	by classical exact ∃ N₀ : ℕ, ∀ z : QuadraticAlgebra ℤ 8 1, 0 < 2 * z.re + z.im → 0 < z.nor
+L-goldbach-agoc-highdeg-zfourth-two-allspace-even-const-conjecture	2320	lemma	ready	纯数论	有限/定点	by classical exact let I : Ideal (Polynomial ℤ) := Ideal.span {Polynomial.X ^ 4 - Polynomi
+L-goldbach-agoc-imag-conductor-three-allplane-irreducible-conjecture	2320	lemma	ready	纯数论	有限/定点	by classical exact ∀ z : Zsqrtd (-9), ∃ u v : Zsqrtd (-9), Irreducible u ∧ Irreducible v ∧
+L-goldbach-agoc-imag-qneg-fortyseven-allplane-prime-iff-conjecture	2320	lemma	ready	纯数论	有限/定点	by classical exact ∀ z : QuadraticAlgebra ℤ (-12) 1, (∃ p q : QuadraticAlgebra ℤ (-12) 1, 
+L-goldbach-fct-balanced	2319	lemma	ready	纯数论	有限/定点	by classical exact ∀ x a y b z c : ℕ, 1 < x → 1 < y → 1 < z → 2 ≤ a → 2 ≤ b → 2 ≤ c → a*b+
+L-goldbach-fct-cubeprime	2319	lemma	ready	纯数论	有限/定点	by classical exact let cut := fun (j k : ℕ) => ∀ x y z : ℕ, 1 < x → 1 < y → 1 < z → Nat.Co
+L-goldbach-fct-largepair	2319	lemma	ready	纯数论	有限/定点	by classical exact let cut := fun (j k : ℕ) => ∀ x y z : ℕ, 1 < x → 1 < y → 1 < z → Nat.Co
+L-goldbach-agf-highdeg-zcbrt-three-mitsui-tp-binary-conjecture	2314	lemma	ready	纯数论	开放	by classical exact let I : Ideal (Polynomial ℤ) := Ideal.span {Polynomial.X ^ 3 - Polynomi
+L-goldbach-agf-real-zsqrt-eleven-tp-binary-conjecture	2314	lemma	ready	纯数论	开放	by classical exact ∃ N₀ : ℕ, ∀ z : Zsqrtd 11, 0 < z.re → 0 < z.norm → Even (z.re + z.im) →
+L-goldbach-agf-real-zsqrt-fourteen-tp-binary-conjecture	2314	lemma	ready	纯数论	开放	by classical exact ∃ N₀ : ℕ, ∀ z : Zsqrtd 14, 0 < z.re → 0 < z.norm → Even z.re → (N₀ : ℤ)
+L-goldbach-agf-real-zsqrt-ten-tp-irreducible-universal-conjecture	2314	lemma	ready	纯数论	开放	by classical exact ∃ N₀ : ℕ, ∀ z : Zsqrtd 10, 0 < z.re → 0 < z.norm → (N₀ : ℤ) ≤ z.norm → 
+L-goldbach-agoc-highdeg-zzeta-sixteen-allspace-even-hyperplane-conjecture	2314	lemma	ready	解析	有限/定点	by classical exact let I : Ideal (Polynomial ℤ) := Ideal.span {Polynomial.X ^ 8 + 1} let m
+L-goldbach-agoc-real-zsqrt-nineteen-tp-binary-conjecture	2306	lemma	ready	纯数论	开放	by classical exact ∃ N₀ : ℕ, ∀ z : Zsqrtd 19, 0 < z.re → (N₀ : ℤ) ≤ z.norm → Even (z.re + 
+L-goldbach-agoc-real-zsqrt-thirty-tp-narrow-prime-conjecture	2306	lemma	ready	纯数论	开放	by classical exact ∃ N₀ : ℕ, ∀ z : Zsqrtd 30, 0 < z.re → (N₀ : ℤ) ≤ z.norm → Even z.re → ∃
+L-goldbach-agoc-real-qreal-thirtyseven-tp-obstruction-free-conjecture	2301	lemma	ready	纯数论	开放	by classical exact let R37 := QuadraticAlgebra ℤ 9 1 let nm37 : R37 → ℤ := fun z => z.re ^
+L-goldbach-zws-all-spectral	2301	lemma	ready	解析	有限/定点	by classical exact let P := fun m : ℕ => Nat.Prime m ∨ ∃ q r : ℕ, q.Prime ∧ r.Prime ∧ m = 
+L-goldbach-zws-effective	2301	lemma	ready	解析	有限/定点	by classical exact let P := fun m : ℕ => Nat.Prime m ∨ ∃ q r : ℕ, q.Prime ∧ r.Prime ∧ m = 
+L-goldbach-agoc-highdeg-zfourth-two-pos-orthant-uniform-conjecture	2300	lemma	ready	纯数论	有限/定点	by classical exact let I : Ideal (Polynomial ℤ) := Ideal.span {Polynomial.X ^ 4 - Polynomi
+L-goldbach-agoc-highdeg-zzeta-seven-pos-orthant-uniform-conjecture	2300	lemma	ready	解析	有限/定点	by classical exact let I : Ideal (Polynomial ℤ) := Ideal.span {Polynomial.X ^ 6 + Polynomi
+L-goldbach-agoc-quat-one-seven-pos-orthant-uniform-conjecture	2300	lemma	ready	纯数论	有限/定点	by classical exact let Q17 := QuaternionAlgebra ℤ (-1) 0 (-7) let isPosPrime17 : Q17 → Pro
+L-goldbach-agoc-real-zsqrt-thirty-tp-irreducible-universal-conjecture	2300	lemma	ready	纯数论	开放	by classical exact ∃ N₀ : ℕ, ∀ z : Zsqrtd 30, 0 < z.re → (N₀ : ℤ) ≤ z.norm → ∃ u v : Zsqrt
+L-goldbach-agoc-real-qreal-fortyone-split-two-even-sublattice-conjecture	2295	lemma	ready	纯数论	开放	by classical exact let R41 := QuadraticAlgebra ℤ 10 1 let nm41 : R41 → ℤ := fun z => z.re 
+L-goldbach-smooth-mixed-cusp-saving	2167	target	ready	解析	有限/定点	by classical exact let dy := fun Y : ℝ => (Finset.Icc 1 ⌊2*Y⌋₊).filter (fun j : ℕ => Y < (
+L-goldbach-c1-smooth-parity-gap	2153	target	ready	解析	开放	by classical exact let g := fun y : ℝ => ((∫ t : ℝ, (Real.exp (-Real.cosh (6*t)) : ℂ) * Co
+L-goldbach-oaild-gold-loss	2028	lemma	ready	纯数论	有限/定点	by classical exact let rough := fun m : ℕ => 1 < m ∧ ∀ p : ℕ, p.Prime → p ∣ m → m < p^4 le
+L-goldbach-oaild-leg-odd	2028	lemma	ready	纯数论	有限/定点	by classical exact let rough := fun m : ℕ => 1 < m ∧ ∀ p : ℕ, p.Prime → p ∣ m → m < p^4 le
+L-goldbach-oaild-quad-loss	2028	lemma	ready	纯数论	有限/定点	by classical exact let rough := fun m : ℕ => 1 < m ∧ ∀ p : ℕ, p.Prime → p ∣ m → m < p^4 le
+L-goldbach-oaild-quad-odd	2028	lemma	ready	纯数论	有限/定点	by classical exact let rough := fun m : ℕ => 1 < m ∧ ∀ p : ℕ, p.Prime → p ∣ m → m < p^4 le
+L-goldbach-oaild-twin-loss	2028	lemma	ready	纯数论	有限/定点	by classical exact let rough := fun m : ℕ => 1 < m ∧ ∀ p : ℕ, p.Prime → p ∣ m → m < p^4 le
+L-goldbach-oaild-twin-odd	2028	lemma	ready	纯数论	有限/定点	by classical exact let rough := fun m : ℕ => 1 < m ∧ ∀ p : ℕ, p.Prime → p ∣ m → m < p^4 le
+L-goldbach-ntq-gold-fixed	1938	lemma	ready	解析	有限/定点	by classical exact let d := fun m : ℕ => m.primeFactorsList.length - 1 let W := fun (t : ℕ
+L-goldbach-ntq-leg-adapt	1938	lemma	ready	解析	有限/定点	by classical exact let d := fun m : ℕ => m.primeFactorsList.length - 1 let W := fun (t : ℕ
+L-goldbach-ntq-leg-fixed	1938	lemma	ready	解析	有限/定点	by classical exact let d := fun m : ℕ => m.primeFactorsList.length - 1 let W := fun (t : ℕ
+L-goldbach-ntq-quad-fixed	1938	lemma	ready	解析	有限/定点	by classical exact let d := fun m : ℕ => m.primeFactorsList.length - 1 let W := fun (t : ℕ
+L-goldbach-anfo-window-central-third-sharp-conjecture	1821	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 23 ≤ n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≤ n ∧ p + q = 2 * n 
+L-goldbach-anfo-linear-coupled-one-and-three-sharp-conjecture	1819	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 7 ≤ n → ¬ (3 ∣ n) → ∃ p₁ p₂ q : ℕ, p₁.Prime ∧ p₂.Prime ∧ q.Pri
+L-goldbach-anfo-comet-multiplicity-four-sharp-conjecture	1815	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 65 ≤ n → 4 ≤ ((Finset.Icc 2 n).filter (fun p => p.Prime ∧ (2 *
+L-goldbach-anfo-comet-multiplicity-three-sharp-conjecture	1815	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 35 ≤ n → 3 ≤ ((Finset.Icc 2 n).filter (fun p => p.Prime ∧ (2 *
+L-goldbach-anfo-comet-multiplicity-two-sharp-conjecture	1815	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 7 ≤ n → 2 ≤ ((Finset.Icc 2 n).filter (fun p => p.Prime ∧ (2 * 
+L-goldbach-anfo-special-sexy-lower-binary-sharp-conjecture	1815	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 4004 ≤ n → ∃ p q : ℕ, p.Prime ∧ (p + 6).Prime ∧ q.Prime ∧ (q +
+L-goldbach-anfo-special-sexy-upper-binary-sharp-conjecture	1815	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 4010 ≤ n → ∃ p q : ℕ, p.Prime ∧ (p - 6).Prime ∧ q.Prime ∧ (q -
+L-goldbach-anfo-window-central-eighth-sharp-conjecture	1815	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 527 ≤ n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≤ n ∧ p + q = 2 * n
+L-goldbach-anfo-window-central-fifth-sharp-conjecture	1815	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 345 ≤ n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≤ n ∧ p + q = 2 * n
+L-goldbach-anfo-window-three-quarter-power-universal-conjecture	1815	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 3 ≤ n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≤ n ∧ p + q = 2 * n ∧
+L-goldbach-anfo-window-two-third-power-sharp-conjecture	1815	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 5132 ≤ n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≤ n ∧ p + q = 2 * 
+L-goldbach-anfo-linear-coupled-lemoine-octuple-sharp-conjecture	1814	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 2229 ≤ n → ∃ p₁ p₂ q : ℕ, p₁.Prime ∧ p₂.Prime ∧ q.Prime ∧ p₁ +
+L-goldbach-anfo-special-chen-primes-binary-sharp-conjecture	1813	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 17957 ≤ n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 3 ≤ p ∧ 3 ≤ q ∧ ((p
+L-goldbach-anfo-special-strict-semiprime-chen-sharp-conjecture	1813	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 17957 ≤ n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 3 ≤ p ∧ 3 ≤ q ∧ (∃ 
+L-goldbach-anfo-special-super-primes-binary-sharp-conjecture	1813	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 40307 ≤ n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ (((Finset.range (p 
+L-goldbach-anfo-window-central-sixth-sharp-conjecture	1813	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 363 ≤ n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≤ n ∧ p + q = 2 * n
+L-goldbach-anto-cayley-eisenstein-shift-two-allplane-conjecture	1812	lemma	ready	纯数论	有限/定点	by classical exact let R3 := QuadraticAlgebra ℤ (-1) 1 let nm3 (z : R3) : ℤ := z.re ^ 2 + 
+L-goldbach-anto-cubic-cos-two-pi-nine-allspace-universal-conjecture	1812	lemma	ready	纯数论	有限/定点	by classical exact let nm81 : ℤ → ℤ → ℤ → ℤ := fun a b c => a ^ 3 + 6 * a ^ 2 * c - 3 * a 
+L-goldbach-anto-cubic-onesixnine-allspace-universal-conjecture	1812	lemma	ready	纯数论	有限/定点	by classical exact let nm169 : ℤ → ℤ → ℤ → ℤ := fun a b c => a ^ 3 + a ^ 2 * b + 9 * a ^ 2
+L-goldbach-anto-mat-circulant-three-hyperplane-two-conjecture	1812	lemma	ready	纯数论	有限/定点	by classical exact let detC : ℤ → ℤ → ℤ → ℤ := fun a b c => a ^ 3 + b ^ 3 + c ^ 3 - 3 * a 
+L-goldbach-anto-mat-circulant-three-signed-zero-sum-conjecture	1812	lemma	ready	纯数论	有限/定点	by classical exact let detC : ℤ → ℤ → ℤ → ℤ := fun a b c => a ^ 3 + b ^ 3 + c ^ 3 - 3 * a 
+L-goldbach-anto-quartic-twotwonine-allspace-universal-conjecture	1812	lemma	ready	纯数论	有限/定点	by classical exact let nm229 : ℤ → ℤ → ℤ → ℤ → ℤ := fun a b c d => a ^ 4 - 3 * a ^ 3 * d +
+L-goldbach-anto-cayley-gaussian-cousin-four-allplane-conjecture	1807	lemma	ready	纯数论	有限/定点	by classical exact ∀ z : GaussianInt, (∃ p q : GaussianInt, Prime p ∧ 2 < p.re ^ 2 + p.im 
+L-goldbach-anto-cayley-gaussian-diagonal-twin-allplane-conjecture	1807	lemma	ready	纯数论	有限/定点	by classical exact ∀ z : GaussianInt, (∃ p q : GaussianInt, Prime p ∧ 2 < p.re ^ 2 + p.im 
+L-goldbach-anto-mat-sltwo-gaussian-prime-det-universal-conjecture	1807	lemma	ready	纯数论	有限/定点	by classical exact ∀ z u v : GaussianInt, ∃ z₁ u₁ v₁ z₂ u₂ v₂ : GaussianInt, Prime (- z₁ ^
+L-goldbach-anto-pseries-zneg-five-nonufd-universal-conjecture	1807	lemma	ready	纯数论	有限/定点	by classical exact ∀ f : PowerSeries (Zsqrtd (-5)), ∃ g h : PowerSeries (Zsqrtd (-5)), Irr
+L-goldbach-anfo-exp-prime-plus-three-powers-of-two-conjecture	1805	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 4 ≤ n → ∃ p a b c : ℕ, p.Prime ∧ 3 ≤ p ∧ 1 ≤ a ∧ 1 ≤ b ∧ 1 ≤ c
+L-goldbach-anfo-linear-prime-plus-five-prime-sharp-conjecture	1805	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 13 ≤ n → ¬ (5 ∣ n) → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 3 ≤ p ∧ 3 
+L-goldbach-anfo-digital-decimal-odd-prime-digitsum-sharp-conjecture	1799	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 351 ≤ n → ¬ (5 ∣ n) → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 3 ≤ p ∧ 3
+L-goldbach-anfo-digital-ternary-prime-digitsum-sharp-conjecture	1799	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 5 ≤ n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 3 ≤ p ∧ 3 ≤ q ∧ ((Nat.d
+L-goldbach-anfo-digital-thue-morse-both-even-sharp-conjecture	1799	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 1325 ≤ n → (∀ m : ℕ, 2 * n ≠ 2 ^ m) → ∃ p q : ℕ, p.Prime ∧ q.P
+L-goldbach-anfo-digital-thue-morse-both-odd-sharp-conjecture	1799	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 321 ≤ n → (∀ m : ℕ, 2 * n ≠ 2 ^ m) → ∃ p q : ℕ, p.Prime ∧ q.Pr
+L-goldbach-anfo-digital-thue-morse-opposite-sharp-conjecture	1799	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 152 ≤ n → (∀ m : ℕ, 2 * n ≠ 2 ^ m) → ∃ p q : ℕ, p.Prime ∧ q.Pr
+L-goldbach-anfo-exp-prime-plus-three-pow-and-two-dyadics-conjecture	1799	lemma	ready	纯数论	开放	by classical exact ∀ n : ℕ, 5 ≤ n → ∃ p a b c : ℕ, p.Prime ∧ 3 ≤ p ∧ 1 ≤ a ∧ 1 ≤ b ∧ 1 ≤ c

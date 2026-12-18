@@ -1,0 +1,21 @@
+词	Lean 对象	定理	公理集	定/疑
+开口	Nat.succ（构造子应用）	k_open_is_rfl	空	定义
+落定	定义相等 rfl	k_kernel_reduces	空	定义
+∅（道）	Empty（无引入规则）	dao_no_witness	空	定义
+道能推一切	Empty.elim	dao_elim	空	定义
+符号 ≠ 所指	Nat.succ 0 与 0 + 1	symbols_denote_same	空	定义
+截断折叠	0 - 1 = 0	z19_collapse	空	定义
+唯一落定点	Nat.succ.inj	z19_one_unique	空	定义
+零公理载体	scF / subCntS	subCntS_eq_subCnt	三件套	定义
+税的来源	WellFounded.fix	axWFcnt_stop	Quot.sound	质疑
+符号 ↔ 事实	IsPrimeStd / isPrimeSub	isPrimeStd_iff_isPrimeSub	三件套	质疑
+合数 ⇔ 有因子	IsCompositeSub / dvd	compositeSub_iff_dvd	三件套	质疑
+减乘等价	subCnt / 乘法	compositeSub_iff_mul	三件套	质疑
+桥的用例	7 ∣ 91 → isPrimeSub 91 = false	std_91_false_via_bridge	三件套	定义
+真因子 ⟹ false	域内奇数 + 真因子 → isPrimeSub n = false	isPrimeSub_false_of_dvd	三件套	定义
+合数 ⇔ 真因子	域内奇数：合数 ⟺ 有真因子（唯一例外 4）	compositeSub_iff_proper_dvd_of_odd	三件套	定义
+
+判据双向	isPrimeSub n = true ⟺ 域内无真因子	isPrimeSub_iff_no_proper_dvd	三件套	定义
+桥的第二条来路	两层各自 ⟺ 无真因子 ⟹ 桥由传递得出（非假设）	bridge_by_shared	三件套	定义
+
+否定直落	域内 ¬IsPrimeStd n ⟹ isPrimeSub n = false（不必给因子）	isPrimeSub_eq_false_of_not_std	三件套	定义

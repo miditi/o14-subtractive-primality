@@ -1,0 +1,236 @@
+# 名字	指纹	signature（归一化后前 120 字）
+subCnt_step	1a5ca21aef59	theorem subCnt_step {m r : Nat} (h1 : 0 < m) (h2 : m ≤ r) : subCnt m r = 1 + subCnt m (r - m)
+subCnt_zero_of_lt	7f5960cd38f2	theorem subCnt_zero_of_lt {m r : Nat} (h : r < m) : subCnt m r = 0
+subCnt_mul_le	3b97ec79cf83	theorem subCnt_mul_le {m : Nat} (hm : 0 < m) : ∀ r, subCnt m r * m ≤ r
+rem_lt	b08d9a5c8fba	theorem rem_lt {m : Nat} (hm : 0 < m) : ∀ r, rem m r < m
+subCnt_spec	54c1d3010430	theorem subCnt_spec {m r : Nat} (hm : 0 < m) : r = subCnt m r * m + rem m r ∧ rem m r < m
+subCnt_mul	ae2e85a72a29	theorem subCnt_mul {m : Nat} (hm : 0 < m) : ∀ k, subCnt m (k * m) = k
+compositeSub_imp_mul	6dfb5130edfa	theorem compositeSub_imp_mul {n : Nat} (h : IsCompositeSub n) : ∃ k m : Nat, 3 ≤ k ∧ 2 ≤ m ∧ n = k * m
+mul_imp_compositeSub	f858585ec1f3	theorem mul_imp_compositeSub {n k m : Nat} (hk : 3 ≤ k) (hm : 2 ≤ m) (h : n = k * m) : IsCompositeSub n
+compositeSub_iff_mul	64773a8f45d0	theorem compositeSub_iff_mul (n : Nat) : IsCompositeSub n ↔ ∃ k m : Nat, 3 ≤ k ∧ 2 ≤ m ∧ n = k * m
+compositeSub_imp_dvd	a1249f6444d6	theorem compositeSub_imp_dvd {n : Nat} (h : IsCompositeSub n) : ∃ d : Nat, 1 < d ∧ d < n ∧ d ∣ n
+dvd_imp_compositeSub	ec2b73d8d219	theorem dvd_imp_compositeSub {n d : Nat} (h1 : 1 < d) (h2 : d < n) (h3 : d ∣ n) (h4 : n ≠ 4) : IsCompositeSub n
+compositeSub_iff_dvd	ea45a3d69f24	theorem compositeSub_iff_dvd {n : Nat} (hn : 3 ≤ n) (h4 : n ≠ 4) : IsCompositeSub n ↔ ∃ d : Nat, 1 < d ∧ d < n ∧ d ∣ n
+modBySub_step	888984b0110d	theorem modBySub_step {m r : Nat} (h1 : 0 < m) (h2 : m ≤ r) : modBySub m r = modBySub m (r - m)
+modBySub_stop	dec5fe1595b9	theorem modBySub_stop {m r : Nat} (h : ¬(0 < m ∧ m ≤ r)) : modBySub m r = r
+modBySub_eq_rem	7051de7e7a4d	theorem modBySub_eq_rem {m : Nat} (hm : 0 < m) : ∀ r, modBySub m r = rem m r
+modBySub_mul_self	2268f30643e0	theorem modBySub_mul_self {m k : Nat} (hm : 0 < m) : modBySub m (k * m) = 0
+compositeSub_mulFree	147f13269982	theorem compositeSub_mulFree (n : Nat) : IsCompositeSub n ↔ ∃ m : Nat, 2 ≤ m ∧ 3 ≤ subCnt m n ∧ modBySub m n = 0
+survives_iff	355d35bab98e	theorem survives_iff (n : Nat) : Survives n ↔ ¬ IsCompositeSub n
+sq_stop_iff	ff6ed8a2ea0c	theorem sq_stop_iff {d N : Nat} (hd : 0 < d) : d * d ≤ N ↔ d ≤ subCnt d N
+three_not_composite	19e64b361dc4	theorem three_not_composite : ¬ IsCompositeSub 3
+eleven_not_composite	6e9f8f1ac39d	theorem eleven_not_composite : ¬ IsCompositeSub 11
+thirteen_not_composite	2fa98ef92bc4	theorem thirteen_not_composite : ¬ IsCompositeSub 13
+layer_separation	98d7a4221a14	theorem layer_separation : (3 + 3 + 7 = 13) ∧ ¬ PairwiseNe 3 3 7 ∧ ¬ IsCompositeSub 13
+thirteen_has_good_rep	87ef98d985d3	theorem thirteen_has_good_rep : Goldbach3 13
+two_not_in_domain	f2e010bdfad3	theorem two_not_in_domain : ¬ InDomain 2
+two_not_composite	ecf28ac1e1cf	theorem two_not_composite : ¬ IsCompositeSub 2
+one_not_composite	ef693fd10ef1	theorem one_not_composite : ¬ IsCompositeSub 1
+three_ones_blocked	f6994b972e5f	theorem three_ones_blocked : (3 = 1 + 1 + 1) ∧ ¬ IsCompositeSub 3
+three_imp_composite	0b0927927f39	theorem three_imp_composite {n : Nat} (h : IsComposite3 n) : IsCompositeSub n
+twentyFive_needs_five	6aa205375516	theorem twentyFive_needs_five : IsCompositeSub 25 ∧ ¬ IsComposite3 25
+twentyFive_k_is_five	4f47bee44593	theorem twentyFive_k_is_five : subCnt 5 25 = 5
+five_mul_add	cc681ae0b4bf	theorem five_mul_add (q : Nat) : (2 * q + 1) * 5 = 10 * q + 5
+modBySub_ends5	2b3f08cb4a86	theorem modBySub_ends5 {n q : Nat} (h : n = 10 * q + 5) : modBySub 5 n = 0
+ends5_composite	ebc883979442	theorem ends5_composite {n : Nat} (hgt : 5 < n) (h5 : n % 10 = 5) : IsCompositeSub n
+subCnt_zero_of_not_pos	15333790b614	theorem subCnt_zero_of_not_pos {m r : Nat} (h : ¬ 0 < m) : subCnt m r = 0
+mod_two_cases	fda91d7813b1	theorem mod_two_cases (a : Nat) : a % 2 = 0 ∨ a % 2 = 1
+odd_add_two	5fe5cb155149	theorem odd_add_two {d : Nat} (h : d % 2 = 1) : (d + 2) % 2 = 1
+odd_of_mul	e7016373386b	theorem odd_of_mul {a b : Nat} (h : (a * b) % 2 = 1) : a % 2 = 1
+odd_of_mul_right	60b2de3f3d7a	theorem odd_of_mul_right {a b : Nat} (h : (a * b) % 2 = 1) : b % 2 = 1
+subDivMod_eq	ce1951bdf97f	theorem subDivMod_eq (n d : Nat) : subDivMod n d = (subCnt d n, rem d n)
+dvd_imp_rem_zero	34eb99536f85	theorem dvd_imp_rem_zero {e n : Nat} (h : e ∣ n) : rem e n = 0
+lt_of_sq_lt	b08508eb9706	theorem lt_of_sq_lt {a d : Nat} (h : a * a < d) : a < d
+lt_of_sq_lt_sq	945535f7842c	theorem lt_of_sq_lt_sq {a d : Nat} (h : a * a < d * d) : a < d
+composite_odd_factor	0a9ef6091537	theorem composite_odd_factor {n : Nat} (hodd : n % 2 = 1) (hc : IsCompositeSub n) : ∃ a b : Nat, 3 ≤ a ∧ 3 ≤ b ∧ a ≤ b ∧
+primeAux_forward	97d43dca5dbf	theorem primeAux_forward (n : Nat) (hodd : n % 2 = 1) : ∀ fuel d, 3 ≤ d → d % 2 = 1 → n < d + 2 * fuel → (∀ e, 3 ≤ e → e
+primeAux_backward	08bda73d4224	theorem primeAux_backward (n : Nat) : ∀ fuel d, 3 ≤ d → n < d + 2 * fuel → ¬ IsCompositeSub n → primeAux n fuel d = true
+isPrimeSub_correct	4adea900e8f8	theorem isPrimeSub_correct {n : Nat} (hn3 : 3 ≤ n) (hodd : n % 2 = 1) : isPrimeSub n = true ↔ ¬ IsCompositeSub n
+seven_not_composite	38b4219cfb72	theorem seven_not_composite : ¬ IsCompositeSub 7
+nine_composite	ac0b91e228aa	theorem nine_composite : IsCompositeSub 9
+fifteen_composite	603208bef60c	theorem fifteen_composite : IsCompositeSub 15
+twentyOne_composite	17bc413de808	theorem twentyOne_composite : IsCompositeSub 21
+twentyFive_composite	48322c91595e	theorem twentyFive_composite : IsCompositeSub 25
+oneTwentyOne_composite	56a9ba794ab2	theorem oneTwentyOne_composite : IsCompositeSub 121
+isPrimeSub_verdict_false	2348c2da7071	theorem isPrimeSub_verdict_false {n : Nat} (hn3 : 3 ≤ n) (hodd : n % 2 = 1) (hc : IsCompositeSub n) : isPrimeSub n = fal
+isPrimeSub_verdict_true	0cbeec5486bc	theorem isPrimeSub_verdict_true {n : Nat} (hn3 : 3 ≤ n) (hodd : n % 2 = 1) (hc : ¬ IsCompositeSub n) : isPrimeSub n = tr
+mod_two_add_one	ff25f067e54b	theorem mod_two_add_one (a : Nat) (h : a % 2 = 0) : (a + 1) % 2 = 1
+isOddSub_imp	6a8b779a7800	theorem isOddSub_imp {n : Nat} (h : IsOddSub n) : n % 2 = 1
+isPrimeSub_correct_sub	b4418452ec97	theorem isPrimeSub_correct_sub {n : Nat} (hn3 : 3 ≤ n) (hodd : IsOddSub n) : isPrimeSub n = true ↔ ¬ IsCompositeSub n
+goldbach2_four	93ee09990675	theorem goldbach2_four : Goldbach2 4
+four_needs_repeat	1633e6392fdd	theorem four_needs_repeat : ¬ Goldbach2Ne 4
+six_false_distinct	24e8018805e6	theorem six_false_distinct : Goldbach2Ne 6
+six_is_three_three	78859f1995a2	theorem six_is_three_three : Goldbach2 6
+eight_distinct	a133c84d9019	theorem eight_distinct : Goldbach2Ne 8
+ten_distinct	af3ee421d360	theorem ten_distinct : Goldbach2Ne 10
+nine_three_slots	69871804b791	theorem nine_three_slots : Goldbach3 9
+eleven_three_slots	e375345fb280	theorem eleven_three_slots : Goldbach3 11
+four_no_exception_in_domain	96dbef8082d3	theorem four_no_exception_in_domain : Goldbach3 4
+modBySub_two_three	2c583ee04496	theorem modBySub_two_three : modBySub 2 3 = 1
+modBySub_two_four	f504062a81c3	theorem modBySub_two_four : modBySub 2 4 = 0
+modBySub_two_five	7b16093244fc	theorem modBySub_two_five : modBySub 2 5 = 1
+modBySub_two_seven	df3a76afefae	theorem modBySub_two_seven : modBySub 2 7 = 1
+term_ge_one	a60b3aef1a6a	theorem term_ge_one {p : Nat} (h : TermSub p) : 1 ≤ p
+term_ne_two	62790217b2d3	theorem term_ne_two {p : Nat} (h : TermSub p) : p ≠ 2
+term_ne_four	59d657908daa	theorem term_ne_four {p : Nat} (h : TermSub p) : p ≠ 4
+term_three	1b0ccd13f516	theorem term_three : TermSub 3
+term_five	c862ca3bee56	theorem term_five : TermSub 5
+term_seven	b98426589c6f	theorem term_seven : TermSub 7
+three_distinct_ge_nine	fbdcf19c9b2d	theorem three_distinct_ge_nine {p q r : Nat} (hp : 1 ≤ p) (hq : 1 ≤ q) (hr : 1 ≤ r) (npq : p ≠ q) (nqr : q ≠ r) (npr : p
+three_slot_min	c260f0a21f89	theorem three_slot_min {E : Nat} (h : Goldbach3N E) : 9 ≤ E
+no_three_slot_below_nine	686bb455e553	theorem no_three_slot_below_nine {E : Nat} (h : E < 9) : ¬ Goldbach3N E
+nine_in_N	8a3685cbc3c2	theorem nine_in_N : Goldbach3N 9
+eleven_in_N	2749f49f0d6e	theorem eleven_in_N : Goldbach3N 11
+thirteen_in_N	e73eadd30025	theorem thirteen_in_N : Goldbach3N 13
+two_in_Z	5063e19866bd	theorem two_in_Z : Goldbach3Z 2
+four_in_Z	1067709ad728	theorem four_in_Z : Goldbach3Z 4
+six_in_Z	0787586cab40	theorem six_in_Z : Goldbach3Z 6
+three_not_in_Z	110cb179b72e	theorem three_not_in_Z : ¬ Goldbach3Z 3
+subtraction_path_exists	0e410f66d2e2	theorem subtraction_path_exists : ∃ D : Nat → Bool, ∀ n : Nat, 3 ≤ n → IsOddSub n → (D n = true ↔ ¬ IsCompositeSub n)
+term_ne_zero	3b2a683830d9	theorem term_ne_zero {p : Nat} (h : TermSub p) : p ≠ 0
+zero_not_term	a0eaf3e0546c	theorem zero_not_term : ¬ TermSub 0
+Z_iff_two	9ecbab62a7cb	theorem Z_iff_two (E : Nat) : Goldbach3Z E ↔ ∃ P Q : Nat, TermSub P ∧ TermSub Q ∧ E = P + Q
+term_odd	e4607ae91965	theorem term_odd {p : Nat} (h : TermSub p) : p % 2 = 1
+z_is_even	a8a40d65ca12	theorem z_is_even {E : Nat} (h : Goldbach3Z E) : E % 2 = 0
+n_is_odd	50f6aae4ea5d	theorem n_is_odd {E : Nat} (h : Goldbach3N E) : E % 2 = 1
+N_Z_disjoint	2b5f83c4fbce	theorem N_Z_disjoint {E : Nat} : ¬ (Goldbach3N E ∧ Goldbach3Z E)
+Z_not_subset_N	18e5976e100b	theorem Z_not_subset_N : Goldbach3Z 2 ∧ ¬ Goldbach3N 2
+N_not_subset_Z	9c65ed66917d	theorem N_not_subset_Z : Goldbach3N 9 ∧ ¬ Goldbach3Z 9
+three_not_in_N	234371e6c3ec	theorem three_not_in_N : ¬ Goldbach3N 3
+three_in_neither	426dd85cf685	theorem three_in_neither : ¬ Goldbach3S 3
+five_in_neither	dec3fcabfd4f	theorem five_in_neither : ¬ Goldbach3S 5
+seven_in_neither	9dcc550c4123	theorem seven_in_neither : ¬ Goldbach3S 7
+eight_in_Z	ff5da9165b2c	theorem eight_in_Z : Goldbach3Z 8
+eight_not_in_N	d41126ff1542	theorem eight_not_in_N : ¬ Goldbach3N 8
+ne_filter_broken	59dffbfb1289	theorem ne_filter_broken : (¬ Goldbach2Ne 4) ∧ Goldbach2Ne 6
+six_three_three_in_Z	7f4bb42b020d	theorem six_three_three_in_Z : Goldbach3Z 6
+term_in_original_convention	811359261449	theorem term_in_original_convention {p : Nat} (h : TermSub p) : p = 1 ∨ (3 ≤ p ∧ p % 2 = 1)
+stopsAt_iff_quot	c1d4cdaa0bb6	theorem stopsAt_iff_quot (n d : Nat) : StopsAt n d ↔ subCnt d n < d
+stopsAt_iff_sq	b5edd6b879d9	theorem stopsAt_iff_sq {n d : Nat} (hd : 0 < d) : StopsAt n d ↔ n < d * d
+primeAux_at_stop	bd948604ff99	theorem primeAux_at_stop (n d : Nat) (hs : StopsAt n d) (hfac : ¬ (rem d n = 0 ∧ 3 ≤ subCnt d n)) : ∀ fuel, primeAux n f
+primeAux_false_imp_composite	db6075c3a10c	theorem primeAux_false_imp_composite (n : Nat) : ∀ fuel d, 3 ≤ d → primeAux n fuel d = false → IsCompositeSub n
+primeAux_fuel_irrelevant	bf4e221071bf	theorem primeAux_fuel_irrelevant {n : Nat} (hn3 : 3 ≤ n) (hodd : n % 2 = 1) : ∀ fuel, n < 3 + 2 * fuel → primeAux n fuel
+selfBounded_implies_bounded	9c5bb4f1ed10	theorem selfBounded_implies_bounded {dom : Nat → Prop} {D : Nat → Bool} {P : Nat → Prop} (h : SelfBoundedOn dom D P) : ∀
+not_both	24aeea01bafd	theorem not_both {dom : Nat → Prop} {D : Nat → Bool} {P : Nat → Prop} (h : NeedsExternalBound dom D P) : ¬ SelfBoundedOn
+isPrimeSub_selfBounded	34787a0cc175	theorem isPrimeSub_selfBounded : SelfBoundedOn (fun n => 3 ≤ n ∧ IsOddSub n) isPrimeSub (fun n => ¬ IsCompositeSub n)
+boundedToy_eq	03fdccac8d27	theorem boundedToy_eq (n : Nat) : boundedToy n = true ↔ n ≤ 100
+needsExternalBound_toy	f5b1732fe5f7	theorem needsExternalBound_toy : NeedsExternalBound (fun _ => True) boundedToy (fun n => n < 100)
+toy_not_selfBounded	69b1f21cd1ef	theorem toy_not_selfBounded : ¬ SelfBoundedOn (fun _ => True) boundedToy (fun n => n < 100)
+underfuel_lies	2745e4ebf924	theorem underfuel_lies : primeAux 9 0 3 = true ∧ IsCompositeSub 9
+primeAux_eq_of_short	68eb05df5b6a	theorem primeAux_eq_of_short (n : Nat) : ∀ fuel d, 3 ≤ d → n < d + 2 * fuel → primeAux' n fuel d = primeAux n fuel d
+isPrimeSub'_eq	26d3a862f3d2	theorem isPrimeSub'_eq (n : Nat) : isPrimeSub' n = isPrimeSub n
+isPrimeSub'_correct	3087bb8d76e8	theorem isPrimeSub'_correct {n : Nat} (hn3 : 3 ≤ n) (hodd : IsOddSub n) : isPrimeSub' n = true ↔ ¬ IsCompositeSub n
+underfuel_honest	246ca5904e92	theorem underfuel_honest : primeAux' 9 0 3 = false
+rem_zero_iff_dvd	8b552948a0f5	theorem rem_zero_iff_dvd {m : Nat} (hm : 0 < m) : ∀ n, rem m n = 0 ↔ ∃ c, n = c * m
+divBy_eq_true	b6dfc9b45655	theorem divBy_eq_true {k n : Nat} : DivBy k n = true ↔ modBySub k n = 0
+divBy_selfBounded	57c3548cb67a	theorem divBy_selfBounded {k : Nat} (hk : 0 < k) : SelfBoundedOn (fun _ => True) (DivBy k) (fun n => ∃ c, n = c * k)
+div_steps_linear	fc638f0a6182	theorem div_steps_linear {k : Nat} (hk : 0 < k) (n : Nat) : subCnt k n * k ≤ n
+prePrime_not_vacuum	aa2f9a57bacd	theorem prePrime_not_vacuum {n : Nat} (h : PrePrime n) : ¬ VacuumPrime n
+prePrime_not_battle	a05eabed4355	theorem prePrime_not_battle {n : Nat} (h : PrePrime n) : ¬ BattlePrime n
+vacuum_not_battle	886d8b2887e4	theorem vacuum_not_battle {n : Nat} (h : VacuumPrime n) : ¬ BattlePrime n
+battlePrime_iff_isPrimeSub	e32888a53a2c	theorem battlePrime_iff_isPrimeSub {n : Nat} : BattlePrime n ↔ 3 ≤ n ∧ IsOddSub n ∧ isPrimeSub n = true
+vacuum_not_term	8d0b04ff84f2	theorem vacuum_not_term {n : Nat} (h : VacuumPrime n) : ¬ TermSub n
+fuel_threshold_linear	2bb16cd51206	theorem fuel_threshold_linear {n : Nat} (hn3 : 3 ≤ n) (hodd : n % 2 = 1) {fuel : Nat} (hf : n < 3 + 2 * fuel) : primeAux
+primeAux'_at_stop	d912fbe9a128	theorem primeAux'_at_stop (n d : Nat) (hs : StopsAt n d) (hnc : ¬ IsCompositeSub n) : ∀ fuel, primeAux' n fuel d = true
+underfuel_lies_other_way	c135e42be74b	theorem underfuel_lies_other_way : primeAux' 11 0 3 = false ∧ ¬ IsCompositeSub 11
+stepsToStop_spec	976e71c8ec10	theorem stepsToStop_spec (n : Nat) : ∀ fuel d, subCnt (d + 2 * fuel) n < (d + 2 * fuel) → subCnt (d + 2 * stepsToStop n 
+stepsToStop_min	fd8f052b61c1	theorem stepsToStop_min (n : Nat) : ∀ fuel d, ∀ j, j < stepsToStop n fuel d → ¬ (subCnt (d + 2 * j) n < (d + 2 * j))
+primeAux'_reaches_stop	c23afa8eb848	theorem primeAux'_reaches_stop (n : Nat) (hnc : ¬ IsCompositeSub n) : ∀ fuel d, 3 ≤ d → subCnt (d + 2 * stepsToStop n fu
+primeAux'_at_own_steps	f88792719afb	theorem primeAux'_at_own_steps (n : Nat) (hnc : ¬ IsCompositeSub n) : ∀ fuel d, 3 ≤ d → subCnt (d + 2 * fuel) n < (d + 2
+isPrimeSub'_tight	d00dd76e25c1	theorem isPrimeSub'_tight {n : Nat} (hn3 : 3 ≤ n) (hodd : IsOddSub n) (hnc : ¬ IsCompositeSub n) : primeAux' n (forceSte
+modBySub_two_odd	62ff8a77a697	theorem modBySub_two_odd : ∀ k, modBySub 2 (2 * k + 3) = 1
+truncated_correct_on_bound	a5825e1eb80b	theorem truncated_correct_on_bound {B n : Nat} (hn3 : 3 ≤ n) (ho : IsOddSub n) (hB : n ≤ B) : truncated B n = true ↔ ¬ I
+needsExternalBound_truncated	52be0eae63b7	theorem needsExternalBound_truncated : NeedsExternalBound (fun n => 3 ≤ n ∧ IsOddSub n) (truncated 120) (fun n => ¬ IsCo
+not_both_bites	0359058a0dad	theorem not_both_bites : ¬ SelfBoundedOn (fun n => 3 ≤ n ∧ IsOddSub n) (truncated 120) (fun n => ¬ IsCompositeSub n)
+three_plus_two_n_stops	a0d98b1abefa	theorem three_plus_two_n_stops (n : Nat) : subCnt (3 + 2 * n) n < 3 + 2 * n
+primeAux'_walk	731cf0e581a4	theorem primeAux'_walk (n : Nat) (hnc : ¬ IsCompositeSub n) : ∀ fuel d, 3 ≤ d → (∀ j, j < fuel → ¬ (subCnt (d + 2 * j) n
+primeAux'_walk_to_stop	6ca9f62e1aa1	theorem primeAux'_walk_to_stop (n : Nat) (hnc : ¬ IsCompositeSub n) : ∀ fuel d s, 3 ≤ d → s ≤ fuel → (∀ j, j < s → ¬ (su
+primeAux'_lies_below_threshold	b25f1f6c9b38	theorem primeAux'_lies_below_threshold {n : Nat} (hnc : ¬ IsCompositeSub n) {fuel : Nat} (hf : fuel < forceSteps n) : pr
+primeAux'_truth_above_threshold	4157ee76ade1	theorem primeAux'_truth_above_threshold {n : Nat} (hnc : ¬ IsCompositeSub n) {fuel : Nat} (hf : forceSteps n ≤ fuel) : p
+threshold_exact	84a57f743286	theorem threshold_exact {n : Nat} (hnc : ¬ IsCompositeSub n) (fuel : Nat) : primeAux' n fuel 3 = true ↔ forceSteps n ≤ f
+primeNF_unfold	751174054dbe	theorem primeNF_unfold (n d : Nat) : primeNF n d = (if rem d n = 0 ∧ 3 ≤ subCnt d n then false else if subCnt d n < d th
+hinv_shift	c82ff6327891	theorem hinv_shift {n d : Nat} (hodd : n % 2 = 1) (hpd : d % 2 = 1) (hinv : ∀ e, 3 ≤ e → e < d → ¬ (rem e n = 0 ∧ 3 ≤ su
+primeNF_false_imp_composite	10f3968ba22a	theorem primeNF_false_imp_composite (n : Nat) : ∀ m d, n + 1 - d ≤ m → 3 ≤ d → primeNF n d = false → IsCompositeSub n
+primeNF_forward	d69633942251	theorem primeNF_forward (n : Nat) (hodd : n % 2 = 1) : ∀ m d, n + 1 - d ≤ m → 3 ≤ d → d % 2 = 1 → (∀ e, 3 ≤ e → e < d → 
+primeNF_backward	ab3fbf042d25	theorem primeNF_backward (n : Nat) (hodd : n % 2 = 1) (hnc : ¬ IsCompositeSub n) : ∀ m d, n + 1 - d ≤ m → 3 ≤ d → d % 2 
+isPrimeNF_correct	5b660a514302	theorem isPrimeNF_correct {n : Nat} (hn3 : 3 ≤ n) (hodd : n % 2 = 1) : isPrimeNF n = true ↔ ¬ IsCompositeSub n
+isPrimeNF_correct_sub	f9276856c591	theorem isPrimeNF_correct_sub {n : Nat} (hn3 : 3 ≤ n) (ho : IsOddSub n) : isPrimeNF n = true ↔ ¬ IsCompositeSub n
+isPrimeNF_nine	5cfd7f51be52	theorem isPrimeNF_nine : isPrimeNF 9 = false
+exists_fuelless_decider	8e890901ef28	theorem exists_fuelless_decider : ∃ D : Nat → Bool, ∀ n, 3 ≤ n → IsOddSub n → (D n = true ↔ ¬ IsCompositeSub n)
+pathSteps_unfold	25f15c0e7a0e	theorem pathSteps_unfold (n d : Nat) : pathSteps n d = (if rem d n = 0 ∧ 3 ≤ subCnt d n then 0 else if subCnt d n < d th
+primeAux'_step	de97910bcb35	theorem primeAux'_step {n d f : Nat} (hf : ¬ (rem d n = 0 ∧ 3 ≤ subCnt d n)) (hs : ¬ (subCnt d n < d)) : primeAux' n (f 
+primeAux'_at_stop'	cd8b8fb32425	theorem primeAux'_at_stop' {n d : Nat} (hnf : ¬ (rem d n = 0 ∧ 3 ≤ subCnt d n)) (hs : subCnt d n < d) : ∀ fuel, primeAux
+no_factor_at_stop	84f887350a2e	theorem no_factor_at_stop {n d : Nat} (hodd : n % 2 = 1) (hd : 3 ≤ d) (hinv : ∀ e, 3 ≤ e → e < d → ¬ (rem e n = 0 ∧ 3 ≤ 
+pathSteps_ne_stepsToStop	47c225ce93bb	theorem pathSteps_ne_stepsToStop {n d b : Nat} (hf : rem d n = 0 ∧ 3 ≤ subCnt d n) (hs : ¬ (subCnt d n < d)) : pathSteps
+le_of_not_stop	c14bf48b6263	theorem le_of_not_stop {n d : Nat} (hd : 3 ≤ d) (hs : ¬ (subCnt d n < d)) : d * d ≤ n
+succ_le_of_not_stop	58ef750df054	theorem succ_le_of_not_stop {n d : Nat} (hd : 3 ≤ d) (hs : ¬ (subCnt d n < d)) : d + 2 ≤ n
+measure_step	6e0c280ac40e	theorem measure_step {n d m : Nat} (hd : 3 ≤ d) (hdn : d ≤ n) (hm : n + 1 - d ≤ m + 1) : n + 1 - (d + 2) ≤ m
+primeNF_eq_at_pathSteps	31260f26de4d	theorem primeNF_eq_at_pathSteps (n : Nat) (hodd : n % 2 = 1) : ∀ m d, n + 1 - d ≤ m → 3 ≤ d → d ≤ n → d % 2 = 1 → (∀ e, 
+primeAux'_extra_fuel	f988f0e6561e	theorem primeAux'_extra_fuel (n : Nat) (hodd : n % 2 = 1) : ∀ m d fuel, n + 1 - d ≤ m → 3 ≤ d → d ≤ n → d % 2 = 1 → (∀ e
+pathSteps_le_stepsToStop	b439acbb3ed6	theorem pathSteps_le_stepsToStop (n : Nat) : ∀ m d b, n + 1 - d ≤ m → 3 ≤ d → d ≤ n → pathSteps n d ≤ b → pathSteps n d 
+pathSteps_le_gap	8bdcc8e0723f	theorem pathSteps_le_gap (n : Nat) : ∀ m d, n + 1 - d ≤ m → 3 ≤ d → d ≤ n → pathSteps n d ≤ n - d
+primeNF_n_3_eq	9e756b4c9cdb	theorem primeNF_n_3_eq {n : Nat} (hn3 : 3 ≤ n) (hodd : n % 2 = 1) : primeNF n 3 = primeAux' n (forceSteps n) 3
+axOmega	afdefa02e247	theorem axOmega (x y : Nat) (h : x < y) : x ≤ y
+axCore	3f942dbbd60e	theorem axCore (x y : Nat) (h : x < y) : x ≤ y
+axWFcnt_stop	97473d21724b	theorem axWFcnt_stop {m r : Nat} (h : ¬(0 < m ∧ m ≤ r)) : axWFcnt m r = 0
+axStcnt_stop	6dcd05bfa3bf	theorem axStcnt_stop {m r fuel : Nat} (h : ¬(0 < m ∧ m ≤ r)) : axStcnt m (fuel + 1) r = 0
+scF_step	d6747628b071	theorem scF_step {m r fuel : Nat} (h1 : 0 < m) (h2 : m ≤ r) : scF m (fuel + 1) r = 1 + scF m fuel (r - m)
+scF_stop	52a34a2ad513	theorem scF_stop {m r fuel : Nat} (h : ¬(0 < m ∧ m ≤ r)) : scF m (fuel + 1) r = 0
+scF_eq_subCnt	a921a64d1247	theorem scF_eq_subCnt {m : Nat} (hm : 0 < m) : ∀ r f, r ≤ f → scF m f r = subCnt m r
+subCntS_eq_subCnt	8ad4d056a3f7	theorem subCntS_eq_subCnt {m : Nat} (hm : 0 < m) (r : Nat) : subCntS m r = subCnt m r
+subCntS_step	575acd681722	theorem subCntS_step {m r f : Nat} (hm : 0 < m) (hr : m ≤ r) (hf : r - m ≤ f) : scF m (f + 1) r = 1 + subCntS m (r - m)
+z19_collapse	7fb1e63e3c9e	theorem z19_collapse : 0 - 1 = 0 - 0
+z19_no_preimage	55388ae1765b	theorem z19_no_preimage : ¬ ∃ x : Nat, x + 1 = 0
+z19_absorb	1706bbc71e17	theorem z19_absorb (n : Nat) : n - 0 = n
+z19_one_unique	82db6accaecd	theorem z19_one_unique {n : Nat} (h : n + 1 = 1) : n = 0
+k_open_is_rfl	2ab5c9a6e6d1	theorem k_open_is_rfl : Nat.succ 0 = 1
+k_open_ne_zero	a361f4d31eb5	theorem k_open_ne_zero (n : Nat) : Nat.succ n ≠ 0
+k_zero_or_succ	0d361820a1f7	theorem k_zero_or_succ (n : Nat) : n = 0 ∨ ∃ m, n = Nat.succ m
+k_kernel_reduces	a07501ddf8b3	theorem k_kernel_reduces : subCntS 3 100 = 33
+isOddSub_ne_four	0da4ada3e5b1	theorem isOddSub_ne_four {n : Nat} (h : IsOddSub n) : n ≠ 4
+isPrimeStd_iff_battle	ee4bad5a2418	theorem isPrimeStd_iff_battle {n : Nat} (h3 : 3 ≤ n) (ho : IsOddSub n) : IsPrimeStd n ↔ BattlePrime n
+isPrimeStd_iff_isPrimeSub	3e99609169ce	theorem isPrimeStd_iff_isPrimeSub {n : Nat} (h3 : 3 ≤ n) (ho : IsOddSub n) : IsPrimeStd n ↔ isPrimeSub n = true
+dao_elim	32cc16423a91	theorem dao_elim (C : Prop) : Empty → C
+dao_no_witness	98a78222d52b	theorem dao_no_witness : ¬ Nonempty Empty
+symbols_denote_same	9f7d0e687fc0	theorem symbols_denote_same : Nat.succ 0 = 0 + 1
+odd_91	01354c1bb57b	theorem odd_91 : IsOddSub 91
+composite_91	a53be70ee334	theorem composite_91 : IsCompositeSub 91
+std_91_false	5c6f2085d574	theorem std_91_false : ¬ IsPrimeStd 91
+not_isPrimeSub_91	89ffce6e96fa	theorem not_isPrimeSub_91 : isPrimeSub 91 ≠ true
+isPrimeSub_91	57040d41496e	theorem isPrimeSub_91 : isPrimeSub 91 = false
+std_91_false_via_bridge	b037e181110d	theorem std_91_false_via_bridge : ¬ IsPrimeStd 91
+std_false_of_dvd	10b2b167faa2	theorem std_false_of_dvd {n d : Nat} (h1 : 1 < d) (h2 : d < n) (hd : d ∣ n) : ¬ IsPrimeStd n
+isPrimeSub_false_of_dvd	307ab21bf920	theorem isPrimeSub_false_of_dvd {n d : Nat} (h3 : 3 ≤ n) (ho : IsOddSub n) (h1 : 1 < d) (h2 : d < n) (hd : d ∣ n) : isPr
+std_91_false_inst	792bd98b7fa9	theorem std_91_false_inst : ¬ IsPrimeStd 91
+isPrimeSub_91_inst	9332f8f3367c	theorem isPrimeSub_91_inst : isPrimeSub 91 = false
+odd_9	61d55016944e	theorem odd_9 : IsOddSub 9
+isPrimeSub_9_inst	89b31126f45e	theorem isPrimeSub_9_inst : isPrimeSub 9 = false
+odd_15	034c50f8c34e	theorem odd_15 : IsOddSub 15
+isPrimeSub_15_inst	c8347b42dec3	theorem isPrimeSub_15_inst : isPrimeSub 15 = false
+compositeSub_iff_proper_dvd	cf711eaf4288	theorem compositeSub_iff_proper_dvd {n : Nat} (h4 : n ≠ 4) : IsCompositeSub n ↔ ∃ d : Nat, 1 < d ∧ d < n ∧ d ∣ n
+four_proper_dvd	7f37171e59fa	theorem four_proper_dvd : ∃ d : Nat, 1 < d ∧ d < 4 ∧ d ∣ 4
+not_compositeSub_four	bb6586390c69	theorem not_compositeSub_four : ¬ IsCompositeSub 4
+compositeSub_iff_proper_dvd_of_odd	1670f0ab6b3b	theorem compositeSub_iff_proper_dvd_of_odd {n : Nat} (ho : IsOddSub n) : IsCompositeSub n ↔ ∃ d : Nat, 1 < d ∧ d < n ∧ d
+isPrimeSub_iff_no_proper_dvd	d16a6f455292	theorem isPrimeSub_iff_no_proper_dvd {n : Nat} (h3 : 3 ≤ n) (ho : IsOddSub n) : isPrimeSub n = true ↔ ¬ ∃ d : Nat, 1 < d
+odd_121	4f1f17c83ac6	theorem odd_121 : IsOddSub 121
+isPrimeSub_121_inst	43038b392fb9	theorem isPrimeSub_121_inst : isPrimeSub 121 = false
+std_iff_no_proper_dvd	056b989bbf37	theorem std_iff_no_proper_dvd {n : Nat} (h2 : 2 ≤ n) : IsPrimeStd n ↔ ¬ ∃ d : Nat, 1 < d ∧ d < n ∧ d ∣ n
+bridge_by_shared	5d10d44e7bef	theorem bridge_by_shared {n : Nat} (h3 : 3 ≤ n) (ho : IsOddSub n) : IsPrimeStd n ↔ isPrimeSub n = true
+proof_irrel_free	cdb0be94ad82	theorem proof_irrel_free (p : Prop) (a b : p) : a = b
+bridge_routes_agree	bf45443dbc15	theorem bridge_routes_agree {n : Nat} (h3 : 3 ≤ n) (ho : IsOddSub n) : isPrimeStd_iff_isPrimeSub h3 ho = bridge_by_share
+isPrimeSub_eq_false_of_not_std	7fa1d1c20385	theorem isPrimeSub_eq_false_of_not_std {n : Nat} (h3 : 3 ≤ n) (ho : IsOddSub n) (h : ¬ IsPrimeStd n) : isPrimeSub n = fa
+odd_77	c8e39f38fd0f	theorem odd_77 : IsOddSub 77
+isPrimeSub_77_inst	15b251d0d1cc	theorem isPrimeSub_77_inst : isPrimeSub 77 = false
+comet79_by_sub	61e1b56b9914	theorem comet79_by_sub : pairsFrom 79 2 79 = 5
+isPrimeS_97	21cd87f2a4be	theorem isPrimeS_97 : isPrimeS 97 = true
+isPrimeS_91	223be06b6bcd	theorem isPrimeS_91 : isPrimeS 91 = false
+pairs76_by_sub	b11ab6f7b4cd	theorem pairs76_by_sub : pairsFrom 76 2 76 = 4
+five_on_77_to_116	691875e97afc	theorem five_on_77_to_116 : allAtLeast 77 5 40 = true
+min_77_to_116	8e4bc65ade0e	theorem min_77_to_116 : minPairsFrom 77 39 = 5
+pairsFrom_succ	de7950e150d7	theorem pairsFrom_succ (n p f : Nat) : pairsFrom n p (f + 1) = (if p > n then 0 else (if (isPrimeS p && isPrimeS (2 * n 
+add_sub_self	2e607455057d	theorem add_sub_self (k : Nat) : ∀ m, k + m - m = k
+two_mul_sub_self	aa83effa855f	theorem two_mul_sub_self (n : Nat) : 2 * n - n = n
+scan	3b6e305e73fa	theorem scan {n q : Nat} (hqn : q ≤ n) (hcond : (isPrimeS q && isPrimeS (2 * n - q)) = true) : ∀ (p f : Nat), p ≤ q → q 
+pairsFrom_ge_one_of_witness	1d7876c259e8	theorem pairsFrom_ge_one_of_witness {n q : Nat} (hq : 2 ≤ q) (hqn : q ≤ n) (hcond : (isPrimeS q && isPrimeS (2 * n - q))
+pairs_ge_one_of_prime	b7a5afb6c15d	theorem pairs_ge_one_of_prime {n : Nat} (h2 : 2 ≤ n) (hp : isPrimeS n = true) : 1 ≤ pairsFrom n 2 n
+pairs_ge_one_at_97	cd9ec176e934	theorem pairs_ge_one_at_97 : 1 ≤ pairsFrom 97 2 97

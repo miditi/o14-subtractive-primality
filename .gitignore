@@ -1,0 +1,15 @@
+.lake/
+外部/
+.自测临时*
+.ci临时*
+.步临时*
+_审计探针.lean
+_词表探针.lean
+out.txt
+*.log
+__pycache__/
+_p.lean
+_p2.lean
+_p3.lean
+_p4.lean
+_tp.lean
