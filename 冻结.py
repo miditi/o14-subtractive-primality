@@ -70,7 +70,7 @@ FILES = [
     ".github/workflows/verify.yml",
     ".github/pull_request_template.md",
     "跑CI.py",
-    "冻结自测.sh",
+    "冻结自测.py",
 ]
 
 VERSION = 1
