@@ -3149,4 +3149,115 @@ theorem pairs_ge_one_at_97 : 1 ≤ pairsFrom 97 2 97 :=
 #print axioms O14.pairs_ge_one_at_97
 
 
+
+/-! ## 补丁区 XXX：`5 ≤` 那一格不是没做完，是它比 Goldbach 还硬
+
+  XXIX 只做到 `1 ≤ pairsFrom n 2 n`（有见证就至少一对）。原计划的"下界 5"是
+  `∀ n, 77 ≤ n → 5 ≤ pairsFrom n 2 n`。本区不假装做出来，而是把它**变成定理**：
+
+  · `goldbach_154_of_five`：若那条 `5` 成立，则每个 `2n`（`n ≥ 77`）都能写成两个判素数之和
+    —— 这正是 Goldbach 在 154 以上的那一半；
+  · `one_of_goldbach`：反方向，Goldbach 只推得动 `1 ≤`。
+
+  两侧一夹，结论是死的：`1` 那一格 = Goldbach 的强度，`5` 比它严格更硬。
+  所以"下界 5"不是待办，是**开问题**；能机器做的只有有界全称（XXVIII）与见证式下界（XXIX）。
+  本区顺手补上 XXIX 缺的反向：计数为正 ⟹ 见证存在（`exists_witness_of_pos`）。
+-/
+
+theorem add_sub_of_le : ∀ (k m : Nat), k ≤ m → k + (m - k) = m
+  | 0, m, _ => by rw [Nat.zero_add, Nat.sub_zero]
+  | _ + 1, 0, h => absurd h (Nat.not_succ_le_zero _)
+  | k + 1, m + 1, h => by
+      rw [Nat.succ_sub_succ, Nat.succ_add]
+      have hk : k ≤ m := Nat.le_of_succ_le_succ h
+      rw [add_sub_of_le k m hk]
+
+theorem exists_witness_of_pos : ∀ (n p f : Nat), 1 ≤ pairsFrom n p f →
+    ∃ q, p ≤ q ∧ q ≤ n ∧ (isPrimeS q && isPrimeS (2 * n - q)) = true
+  | n, p, 0, h => by
+      have h0 : pairsFrom n p 0 = 0 := rfl
+      rw [h0] at h
+      exact absurd h (by decide)
+  | n, p, f + 1, h => by
+      rw [pairsFrom_succ] at h
+      by_cases hpn : p > n
+      · rw [if_pos hpn] at h
+        exact absurd h (by decide)
+      · rw [if_neg hpn] at h
+        by_cases hc : (isPrimeS p && isPrimeS (2 * n - p)) = true
+        · rw [if_pos hc] at h
+          exact ⟨p, Nat.le_refl p, Nat.le_of_not_lt hpn, hc⟩
+        · rw [if_neg hc] at h
+          have h' : 1 ≤ pairsFrom n (p + 1) f := by
+            rw [Nat.zero_add] at h
+            exact h
+          obtain ⟨q, h1, h2, h3⟩ := exists_witness_of_pos n (p + 1) f h'
+          exact ⟨q, Nat.le_trans (Nat.le_succ p) h1, h2, h3⟩
+
+theorem and_left_true {a b : Bool} (h : (a && b) = true) : a = true := by
+  cases a with
+  | false =>
+      rw [Bool.false_and] at h
+      exact absurd h (by decide)
+  | true => rfl
+
+theorem and_right_true {a b : Bool} (h : (a && b) = true) : b = true := by
+  cases a with
+  | false =>
+      rw [Bool.false_and] at h
+      exact absurd h (by decide)
+  | true =>
+      rw [Bool.true_and] at h
+      exact h
+
+theorem and_eq_true_of {a b : Bool} (ha : a = true) (hb : b = true) : (a && b) = true := by
+  rw [ha, hb, Bool.true_and]
+
+theorem le_two_mul_self (n : Nat) : n ≤ 2 * n := by
+  rw [Nat.two_mul]
+  exact Nat.le_add_left n n
+
+theorem isPrimeS_ge_three {n : Nat} (h : isPrimeS n = true) : 3 ≤ n := by
+  unfold isPrimeS at h
+  by_cases hlt : n < 3
+  · rw [if_pos hlt] at h
+    exact absurd h (by decide)
+  · exact Nat.le_of_not_lt hlt
+
+theorem goldbach_154_of_five (H : ∀ n, 77 ≤ n → 5 ≤ pairsFrom n 2 n) :
+    ∀ n, 77 ≤ n → ∃ q, q ≤ n ∧ isPrimeS q = true ∧ isPrimeS (2 * n - q) = true
+      ∧ q + (2 * n - q) = 2 * n := by
+  intro n hn
+  have h5 : 5 ≤ pairsFrom n 2 n := H n hn
+  have h1 : 1 ≤ pairsFrom n 2 n := Nat.le_trans (by decide : 1 ≤ 5) h5
+  obtain ⟨q, _, hqn, hc⟩ := exists_witness_of_pos n 2 n h1
+  exact ⟨q, hqn, and_left_true hc, and_right_true hc,
+         add_sub_of_le q (2 * n) (Nat.le_trans hqn (le_two_mul_self n))⟩
+
+theorem pairs_ge_one_of_exists (n : Nat)
+    (h : ∃ q, 2 ≤ q ∧ q ≤ n ∧ isPrimeS q = true ∧ isPrimeS (2 * n - q) = true) :
+    1 ≤ pairsFrom n 2 n := by
+  obtain ⟨q, hq, hqn, hp, hpq⟩ := h
+  exact pairsFrom_ge_one_of_witness hq hqn (and_eq_true_of hp hpq)
+
+theorem one_of_goldbach
+    (G : ∀ n, 77 ≤ n → ∃ q, q ≤ n ∧ isPrimeS q = true ∧ isPrimeS (2 * n - q) = true) :
+    ∀ n, 77 ≤ n → 1 ≤ pairsFrom n 2 n := by
+  intro n hn
+  obtain ⟨q, hqn, hp, hpq⟩ := G n hn
+  exact pairs_ge_one_of_exists n ⟨q, Nat.le_trans (by decide : 2 ≤ 3) (isPrimeS_ge_three hp),
+                                 hqn, hp, hpq⟩
+
+
+#print axioms O14.add_sub_of_le
+#print axioms O14.exists_witness_of_pos
+#print axioms O14.and_left_true
+#print axioms O14.and_right_true
+#print axioms O14.and_eq_true_of
+#print axioms O14.le_two_mul_self
+#print axioms O14.isPrimeS_ge_three
+#print axioms O14.goldbach_154_of_five
+#print axioms O14.pairs_ge_one_of_exists
+#print axioms O14.one_of_goldbach
+
 end O14

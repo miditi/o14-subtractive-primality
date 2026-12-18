@@ -1,0 +1,8 @@
+# 本仓库只认 LF。Windows 侧用 CRLF 会把整文件算成"全改"，
+# 让"陈述/证明体一个个字符都没动"这条纪律失去可读的 diff。
+* text=auto eol=lf
+*.lean text eol=lf
+*.tsv  text eol=lf
+*.py   text eol=lf
+*.yml  text eol=lf
+*.md   text eol=lf

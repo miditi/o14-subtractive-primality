@@ -234,3 +234,13 @@ scan	3b6e305e73fa	theorem scan {n q : Nat} (hqn : q ≤ n) (hcond : (isPrimeS q 
 pairsFrom_ge_one_of_witness	1d7876c259e8	theorem pairsFrom_ge_one_of_witness {n q : Nat} (hq : 2 ≤ q) (hqn : q ≤ n) (hcond : (isPrimeS q && isPrimeS (2 * n - q))
 pairs_ge_one_of_prime	b7a5afb6c15d	theorem pairs_ge_one_of_prime {n : Nat} (h2 : 2 ≤ n) (hp : isPrimeS n = true) : 1 ≤ pairsFrom n 2 n
 pairs_ge_one_at_97	cd9ec176e934	theorem pairs_ge_one_at_97 : 1 ≤ pairsFrom 97 2 97
+add_sub_of_le	fa50b55d4a7b	theorem add_sub_of_le : ∀ (k m : Nat), k ≤ m → k + (m - k) = m
+exists_witness_of_pos	21600beb4515	theorem exists_witness_of_pos : ∀ (n p f : Nat), 1 ≤ pairsFrom n p f → ∃ q, p ≤ q ∧ q ≤ n ∧ (isPrimeS q && isPrimeS (2 *
+and_left_true	eff13dc3fa78	theorem and_left_true {a b : Bool} (h : (a && b) = true) : a = true
+and_right_true	bdeb2c84b8cf	theorem and_right_true {a b : Bool} (h : (a && b) = true) : b = true
+and_eq_true_of	c82a66a34726	theorem and_eq_true_of {a b : Bool} (ha : a = true) (hb : b = true) : (a && b) = true
+le_two_mul_self	2f4c88c372ca	theorem le_two_mul_self (n : Nat) : n ≤ 2 * n
+isPrimeS_ge_three	57e92c6a71eb	theorem isPrimeS_ge_three {n : Nat} (h : isPrimeS n = true) : 3 ≤ n
+goldbach_154_of_five	29e4d9186783	theorem goldbach_154_of_five (H : ∀ n, 77 ≤ n → 5 ≤ pairsFrom n 2 n) : ∀ n, 77 ≤ n → ∃ q, q ≤ n ∧ isPrimeS q = true ∧ is
+pairs_ge_one_of_exists	5f43ebcf9199	theorem pairs_ge_one_of_exists (n : Nat) (h : ∃ q, 2 ≤ q ∧ q ≤ n ∧ isPrimeS q = true ∧ isPrimeS (2 * n - q) = true) : 1 
+one_of_goldbach	8a66687ca4e3	theorem one_of_goldbach (G : ∀ n, 77 ≤ n → ∃ q, q ≤ n ∧ isPrimeS q = true ∧ isPrimeS (2 * n - q) = true) : ∀ n, 77 ≤ n →

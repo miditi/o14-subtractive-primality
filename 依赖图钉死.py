@@ -108,7 +108,7 @@ def main():
             for n in gone[:10]:
                 print(f"  {n}")
         return 1
-    print("\n依赖闭包逐条一致：235 条定理的内核常量闭包，一个常量都没换。")
+    print(f"\n依赖闭包逐条一致：{len(cur)} 条定理的内核常量闭包，一个常量都没换。")
     return 0
 
 

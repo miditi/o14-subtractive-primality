@@ -18,14 +18,17 @@ jobs:
           python3 -c "import yaml" 2>/dev/null || pip install -q pyyaml
           python3 校验CI配置.py
 
+      - name: 第〇步 · 规模留痕（行数/定理/定义由脚本算，人手不许填）
+        run: python3 规模.py
+
       - name: 第〇步 · 构建（内核受理）
         run: lake build
 
       # —— 文本层：秒级，先挡 ——
-      - name: 第一道门 · 陈述钉死（235 条签名文本，改一个字符就拒）
+      - name: 第一道门 · 陈述钉死（全量签名文本，改一个字符就拒）
         run: python3 陈述钉死.py
 
-      - name: 第二道门 · 证明体钉死（235 条证明体文本，换证法就拒）
+      - name: 第二道门 · 证明体钉死（全量证明体文本，换证法就拒）
         run: python3 证明体钉死.py
 
       # —— 公理层：内核 #print axioms ——
@@ -42,5 +45,5 @@ jobs:
         run: python3 杠杆.py
 
       # —— 内核依赖层：最慢，放最后 ——
-      - name: 第七道门 · 依赖图钉死（235 条定理的常量闭包，换一个常量就拒）
+      - name: 第七道门 · 依赖图钉死（全量定理的内核常量闭包，换一个常量就拒）
         run: python3 依赖图钉死.py

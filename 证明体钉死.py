@@ -98,7 +98,7 @@ def main():
             for n in gone[:10]:
                 print(f"  {n}")
         return 1
-    print("\n证明体逐条一致：235 条证明体文本，一个字符都没动。")
+    print(f"\n证明体逐条一致：{len(cur)} 条证明体文本，一个字符都没动。")
     return 0
 
 

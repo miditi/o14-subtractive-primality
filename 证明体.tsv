@@ -234,3 +234,13 @@ scan	f3a9feccb379	by intro p f induction f generalizing p with | zero => intro h
 pairsFrom_ge_one_of_witness	e8060e5160c8	by have hq2 : 2 ≤ n := Nat.le_trans hq hqn have h0n : 0 < n := Nat.lt_of_lt_of_le (by decide : 0 < 2
 pairs_ge_one_of_prime	3aec798f8829	by refine pairsFrom_ge_one_of_witness (q := n) h2 (Nat.le_refl n) ?_ rw [two_mul_sub_self n] rw [hp]
 pairs_ge_one_at_97	3a6ded13352c	pairs_ge_one_of_prime (by decide) isPrimeS_97
+add_sub_of_le	9bde6b544c08	Nat.le_of_succ_le_succ h rw [add_sub_of_le k m hk]
+exists_witness_of_pos	e1272715e7e1	rfl rw [h0] at h exact absurd h (by decide) | n, p, f + 1, h => by rw [pairsFrom_succ] at h by_cases
+and_left_true	fc42e9c82cc3	by cases a with | false => rw [Bool.false_and] at h exact absurd h (by decide) | true => rfl
+and_right_true	28fa71308e4b	by cases a with | false => rw [Bool.false_and] at h exact absurd h (by decide) | true => rw [Bool.tr
+and_eq_true_of	d5785efe48e6	by rw [ha, hb, Bool.true_and]
+le_two_mul_self	04549292bf0f	by rw [Nat.two_mul] exact Nat.le_add_left n n
+isPrimeS_ge_three	6a2e079d1a02	by unfold isPrimeS at h by_cases hlt : n < 3 · rw [if_pos hlt] at h exact absurd h (by decide) · exa
+goldbach_154_of_five	67da5059a5b9	by intro n hn have h5 : 5 ≤ pairsFrom n 2 n := H n hn have h1 : 1 ≤ pairsFrom n 2 n := Nat.le_trans 
+pairs_ge_one_of_exists	0de6acbee6cd	by obtain ⟨q, hq, hqn, hp, hpq⟩ := h exact pairsFrom_ge_one_of_witness hq hqn (and_eq_true_of hp hpq
+one_of_goldbach	90a1eff79072	by intro n hn obtain ⟨q, hqn, hp, hpq⟩ := G n hn exact pairs_ge_one_of_exists n ⟨q, Nat.le_trans (by

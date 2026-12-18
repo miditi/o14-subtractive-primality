@@ -89,7 +89,7 @@ def main():
             for n in gone[:10]:
                 print(f"  {n}")
         return 1
-    print("\n陈述逐条一致：235 条签名文本，一个字符都没动。")
+    print(f"\n陈述逐条一致：{len(base)} 条签名文本，一个字符都没动。")
     return 0
 
 
