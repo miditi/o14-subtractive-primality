@@ -13,6 +13,11 @@ jobs:
           sh elan-init.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
+      - name: 第〇步 · 配置自检（yml 引用脚本存在、GITHUB_PATH 写法、道门编号）
+        run: |
+          python3 -c "import yaml" 2>/dev/null || pip install -q pyyaml
+          python3 校验CI配置.py
+
       - name: 第〇步 · 构建（内核受理）
         run: lake build
 
